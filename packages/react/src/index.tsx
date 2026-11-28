@@ -10,3 +10,8 @@ export function RoughUIProvider({ children }: RoughUIProviderProps) {
 }
 
 export { ROUGH_UI_VERSION };
+
+export { RoughStrikethrough, type RoughStrikethroughProps } from "./RoughStrikethrough.js";
+export { RoughUnderline, type RoughUnderlineProps } from "./RoughUnderline.js";
+export { RoughBox, type RoughBoxProps } from "./RoughBox.js";
+export { RoughCircle, type RoughCircleProps } from "./RoughCircle.js";

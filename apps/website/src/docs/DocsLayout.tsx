@@ -1,0 +1,38 @@
+import type { MouseEvent, ReactNode } from "react";
+
+const SECTIONS = [
+  { id: "getting-started", label: "Getting Started" },
+  { id: "rough-strikethrough", label: "Strikethrough" },
+  { id: "rough-underline", label: "Underline" },
+  { id: "rough-box", label: "Box" },
+  { id: "rough-circle", label: "Circle" },
+];
+
+function jumpTo(id: string, event: MouseEvent<HTMLAnchorElement>) {
+  // Scroll to the section without touching location.hash, which the top-level
+  // nav also uses (for the web-components/react tab) and would otherwise
+  // get clobbered by these in-page anchors.
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export function DocsLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="docs-layout">
+      <aside className="docs-sidebar">
+        <nav>
+          <ul>
+            {SECTIONS.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`} onClick={(event) => jumpTo(section.id, event)}>
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+      <div className="docs-content">{children}</div>
+    </div>
+  );
+}

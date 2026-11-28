@@ -35,7 +35,11 @@ export const TEXT_LINE_DEFAULTS = {
  * overlapping passes wobble differently, like repeated pen strokes rather
  * than one thick line.
  */
-export function createTextLinePaths(width: number, y: number, options: TextLineOptions = {}): TextLinePath[] {
+export function createTextLinePaths(
+  width: number,
+  y: number,
+  options: TextLineOptions = {},
+): TextLinePath[] {
   const roughness = options.roughness ?? TEXT_LINE_DEFAULTS.roughness;
   const passes = options.passes ?? TEXT_LINE_DEFAULTS.passes;
   const padding = options.padding ?? TEXT_LINE_DEFAULTS.padding;
