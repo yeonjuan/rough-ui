@@ -17,9 +17,11 @@ declare global {
   namespace JSX {
     interface IntrinsicElements {
       "rough-strikethrough": RoughElement<RoughLineAttrs>;
+      "rough-crossed-out": RoughElement<RoughLineAttrs>;
       "rough-underline": RoughElement<RoughLineAttrs>;
       "rough-box": RoughElement<RoughShapeAttrs>;
       "rough-circle": RoughElement<RoughShapeAttrs>;
+      "rough-highlight": RoughElement<RoughShapeAttrs>;
     }
   }
 }

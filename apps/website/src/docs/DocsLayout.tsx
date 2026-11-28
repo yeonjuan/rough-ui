@@ -3,9 +3,11 @@ import type { MouseEvent, ReactNode } from "react";
 const SECTIONS = [
   { id: "getting-started", label: "Getting Started" },
   { id: "rough-strikethrough", label: "Strikethrough" },
+  { id: "rough-crossed-out", label: "Crossed Out" },
   { id: "rough-underline", label: "Underline" },
   { id: "rough-box", label: "Box" },
   { id: "rough-circle", label: "Circle" },
+  { id: "rough-highlight", label: "Highlight" },
 ];
 
 function jumpTo(id: string, event: MouseEvent<HTMLAnchorElement>) {

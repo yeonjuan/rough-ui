@@ -1,4 +1,11 @@
-import { RoughStrikethrough, RoughUnderline, RoughBox, RoughCircle } from "@rough-ui/react";
+import {
+  RoughStrikethrough,
+  RoughCrossedOut,
+  RoughUnderline,
+  RoughBox,
+  RoughCircle,
+  RoughHighlight,
+} from "@rough-ui/react";
 import { DocSection } from "./DocSection.js";
 import { CodeBlock } from "./CodeBlock.js";
 import { Preview } from "./Preview.js";
@@ -29,6 +36,23 @@ export function ReactDocs() {
             Wobbly, built up
           </RoughStrikethrough>
           <RoughStrikethrough seed={42}>Fixed seed</RoughStrikethrough>
+        </Preview>
+        <PropsTable rows={lineProps} />
+      </DocSection>
+
+      <DocSection id="rough-crossed-out" title="RoughCrossedOut">
+        <p>Draws a hand-drawn "X" over its children, like scribbling it out.</p>
+        <CodeBlock
+          code={`<RoughCrossedOut>Done</RoughCrossedOut>
+<RoughCrossedOut roughness={3} passes={4}>Wobbly, built up</RoughCrossedOut>
+<RoughCrossedOut seed={42}>Fixed seed</RoughCrossedOut>`}
+        />
+        <Preview>
+          <RoughCrossedOut>Done</RoughCrossedOut>
+          <RoughCrossedOut roughness={3} passes={4}>
+            Wobbly, built up
+          </RoughCrossedOut>
+          <RoughCrossedOut seed={42}>Fixed seed</RoughCrossedOut>
         </Preview>
         <PropsTable rows={lineProps} />
       </DocSection>
@@ -77,6 +101,21 @@ export function ReactDocs() {
           <RoughCircle>Basic circle</RoughCircle>
           <RoughCircle roughness={3}>roughness=3</RoughCircle>
           <RoughCircle seed={11}>seed=11</RoughCircle>
+        </Preview>
+        <PropsTable rows={shapeProps} />
+      </DocSection>
+
+      <DocSection id="rough-highlight" title="RoughHighlight">
+        <p>Draws a hand-drawn highlighter-style scribble behind its children.</p>
+        <CodeBlock
+          code={`<RoughHighlight>Basic highlight</RoughHighlight>
+<RoughHighlight roughness={4}>roughness=4</RoughHighlight>
+<RoughHighlight seed={3}>seed=3</RoughHighlight>`}
+        />
+        <Preview>
+          <RoughHighlight>Basic highlight</RoughHighlight>
+          <RoughHighlight roughness={4}>roughness=4</RoughHighlight>
+          <RoughHighlight seed={3}>seed=3</RoughHighlight>
         </Preview>
         <PropsTable rows={shapeProps} />
       </DocSection>

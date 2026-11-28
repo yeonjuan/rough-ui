@@ -12,6 +12,11 @@ export {
   type UnderlinePath,
 } from "./underline.js";
 export {
+  createCrossedOutPaths,
+  type CrossedOutOptions,
+  type CrossedOutPath,
+} from "./crossed-out.js";
+export {
   createRoughGenerator,
   type RoughGenerator,
   type RoughOptions,

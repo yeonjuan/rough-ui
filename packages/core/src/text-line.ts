@@ -1,5 +1,5 @@
 import { createSeededRandom } from "./random.js";
-import { createRoughGenerator } from "./rough.js";
+import { createRoughGenerator, type RoughGenerator } from "./rough.js";
 
 export interface TextLineOptions {
   /** How much the line wobbles off its axis. */
@@ -28,32 +28,26 @@ export const TEXT_LINE_DEFAULTS = {
 } satisfies Required<Omit<TextLineOptions, "seed">>;
 
 /**
- * Builds one or more rough.js line strokes, all crossing the same `y`, that
- * together read as a single hand-drawn line — shared by strikethrough and
- * underline, which only differ in where they place `y` within the box.
- * Each pass gets its own seed (derived from the overall `seed`) so
- * overlapping passes wobble differently, like repeated pen strokes rather
- * than one thick line.
+ * Draws one or more rough.js strokes over the same segment, that together
+ * read as a single hand-drawn line. `random` and `generator` are threaded in
+ * (rather than created here) so callers drawing more than one segment — e.g.
+ * crossed-out's two diagonals — share one continuous seed stream instead of
+ * each segment repeating the same pass-seed sequence.
  */
-export function createTextLinePaths(
-  width: number,
-  y: number,
-  options: TextLineOptions = {},
+export function createLineStrokePasses(
+  generator: RoughGenerator,
+  random: () => number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  roughness: number,
+  passes: number,
 ): TextLinePath[] {
-  const roughness = options.roughness ?? TEXT_LINE_DEFAULTS.roughness;
-  const passes = options.passes ?? TEXT_LINE_DEFAULTS.passes;
-  const padding = options.padding ?? TEXT_LINE_DEFAULTS.padding;
-  const seed = options.seed ?? Date.now();
-  const random = createSeededRandom(seed);
-  const generator = createRoughGenerator(seed);
-
-  const x1 = -padding;
-  const x2 = width + padding;
-
   const paths: TextLinePath[] = [];
   for (let i = 0; i < passes; i++) {
     const passSeed = Math.floor(random() * 2 ** 31);
-    const line = generator.line(x1, y, x2, y, {
+    const line = generator.line(x1, y1, x2, y2, {
       roughness,
       bowing: 1.2,
       seed: passSeed,
@@ -67,4 +61,24 @@ export function createTextLinePaths(
     });
   }
   return paths;
+}
+
+/**
+ * Builds one or more rough.js line strokes, all crossing the same `y`, that
+ * together read as a single hand-drawn line — shared by strikethrough and
+ * underline, which only differ in where they place `y` within the box.
+ */
+export function createTextLinePaths(
+  width: number,
+  y: number,
+  options: TextLineOptions = {},
+): TextLinePath[] {
+  const roughness = options.roughness ?? TEXT_LINE_DEFAULTS.roughness;
+  const passes = options.passes ?? TEXT_LINE_DEFAULTS.passes;
+  const padding = options.padding ?? TEXT_LINE_DEFAULTS.padding;
+  const seed = options.seed ?? Date.now();
+  const random = createSeededRandom(seed);
+  const generator = createRoughGenerator(seed);
+
+  return createLineStrokePasses(generator, random, -padding, y, width + padding, y, roughness, passes);
 }

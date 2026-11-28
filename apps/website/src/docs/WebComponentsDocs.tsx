@@ -37,6 +37,23 @@ export function WebComponentsDocs() {
         <PropsTable rows={lineProps} />
       </DocSection>
 
+      <DocSection id="rough-crossed-out" title="<rough-crossed-out>">
+        <p>Draws a hand-drawn "X" over its slotted content, like scribbling it out.</p>
+        <CodeBlock
+          code={`<rough-crossed-out>Done</rough-crossed-out>
+<rough-crossed-out roughness="3" passes="4">Wobbly, built up</rough-crossed-out>
+<rough-crossed-out seed="42">Fixed seed</rough-crossed-out>`}
+        />
+        <Preview>
+          <rough-crossed-out>Done</rough-crossed-out>
+          <rough-crossed-out roughness="3" passes="4">
+            Wobbly, built up
+          </rough-crossed-out>
+          <rough-crossed-out seed="42">Fixed seed</rough-crossed-out>
+        </Preview>
+        <PropsTable rows={lineProps} />
+      </DocSection>
+
       <DocSection id="rough-underline" title="<rough-underline>">
         <p>Draws a hand-drawn underline below its slotted content (the host reserves space below the text for it).</p>
         <CodeBlock
@@ -81,6 +98,21 @@ export function WebComponentsDocs() {
           <rough-circle>Basic circle</rough-circle>
           <rough-circle roughness="3">roughness=3</rough-circle>
           <rough-circle seed="11">seed=11</rough-circle>
+        </Preview>
+        <PropsTable rows={shapeProps} />
+      </DocSection>
+
+      <DocSection id="rough-highlight" title="<rough-highlight>">
+        <p>Draws a hand-drawn highlighter-style scribble behind its slotted content.</p>
+        <CodeBlock
+          code={`<rough-highlight>Basic highlight</rough-highlight>
+<rough-highlight roughness="4">roughness=4</rough-highlight>
+<rough-highlight seed="3">seed=3</rough-highlight>`}
+        />
+        <Preview>
+          <rough-highlight>Basic highlight</rough-highlight>
+          <rough-highlight roughness="4">roughness=4</rough-highlight>
+          <rough-highlight seed="3">seed=3</rough-highlight>
         </Preview>
         <PropsTable rows={shapeProps} />
       </DocSection>
