@@ -1,0 +1,174 @@
+import { createRoughGenerator, hashString } from "@rough-ui/core";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const SIZE = 20;
+const INSET = 2;
+const DOT_SIZE = SIZE * 0.4;
+
+const TEMPLATE = `
+  <style>
+    :host {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      --rough-stroke-width: 1.8px;
+      --rough-stroke-color: currentColor;
+    }
+    :host([disabled]) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .circle-wrap {
+      position: relative;
+      flex: none;
+      width: ${SIZE}px;
+      height: ${SIZE}px;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    path {
+      fill: none;
+      stroke: var(--rough-stroke-color);
+      stroke-width: var(--rough-stroke-width);
+      stroke-linecap: round;
+    }
+  </style>
+  <span class="circle-wrap">
+    <svg aria-hidden="true" viewBox="0 0 ${SIZE} ${SIZE}">
+      <g class="circle"></g>
+      <g class="dot"></g>
+    </svg>
+  </span>
+  <slot></slot>
+`;
+
+/**
+ * `<rough-radio>` is a hand-drawn radio button: a rough circle that gets a
+ * scribbled dot when selected. Radios sharing the same `name` (within the
+ * same root) form a group — selecting one deselects the others, like native
+ * radio inputs.
+ */
+export class RoughRadio extends HTMLElement {
+  static readonly observedAttributes = ["checked", "disabled", "name", "roughness", "seed"];
+
+  private readonly circleGroup: SVGGElement;
+  private readonly dotGroup: SVGGElement;
+
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: "open" });
+    shadow.innerHTML = TEMPLATE;
+    this.circleGroup = shadow.querySelector("g.circle") as SVGGElement;
+    this.dotGroup = shadow.querySelector("g.dot") as SVGGElement;
+    this.addEventListener("click", this.handleClick);
+    this.addEventListener("keydown", this.handleKeydown);
+  }
+
+  connectedCallback(): void {
+    if (!this.hasAttribute("role")) this.setAttribute("role", "radio");
+    this.render();
+  }
+
+  get checked(): boolean {
+    return this.hasAttribute("checked");
+  }
+
+  set checked(value: boolean) {
+    if (value) this.setAttribute("checked", "");
+    else this.removeAttribute("checked");
+  }
+
+  get disabled(): boolean {
+    return this.hasAttribute("disabled");
+  }
+
+  set disabled(value: boolean) {
+    if (value) this.setAttribute("disabled", "");
+    else this.removeAttribute("disabled");
+  }
+
+  get name(): string {
+    return this.getAttribute("name") ?? "";
+  }
+
+  set name(value: string) {
+    this.setAttribute("name", value);
+  }
+
+  attributeChangedCallback(): void {
+    this.render();
+  }
+
+  private handleClick = (): void => {
+    if (this.disabled) return;
+    this.select();
+  };
+
+  private handleKeydown = (event: KeyboardEvent): void => {
+    if (this.disabled) return;
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      this.select();
+    }
+  };
+
+  private select(): void {
+    if (this.checked) return;
+    const name = this.name;
+    if (name) {
+      const root = this.getRootNode() as ParentNode;
+      for (const other of root.querySelectorAll<RoughRadio>("rough-radio")) {
+        if (other !== this && other.name === name) other.checked = false;
+      }
+    }
+    this.checked = true;
+    this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+  }
+
+  private render(): void {
+    this.setAttribute("aria-checked", String(this.checked));
+    this.setAttribute("aria-disabled", String(this.disabled));
+    this.tabIndex = this.disabled ? -1 : 0;
+
+    const roughness = Number(this.getAttribute("roughness") ?? 1.5);
+    const seedAttr = this.getAttribute("seed");
+    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "radio");
+    const generator = createRoughGenerator(seed);
+
+    const circlePaths = generator.ellipse(SIZE / 2, SIZE / 2, SIZE - INSET * 2, SIZE - INSET * 2, { roughness });
+    this.circleGroup.replaceChildren(
+      ...circlePaths.map(({ d }) => {
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", d);
+        return path;
+      }),
+    );
+
+    if (this.checked) {
+      const dotPaths = generator.ellipseFill(SIZE / 2, SIZE / 2, DOT_SIZE, DOT_SIZE, {
+        roughness,
+        hachureGap: 1.5,
+      });
+      this.dotGroup.replaceChildren(
+        ...dotPaths.map(({ d }) => {
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("d", d);
+          return path;
+        }),
+      );
+    } else {
+      this.dotGroup.replaceChildren();
+    }
+  }
+}
+
+if (typeof customElements !== "undefined" && !customElements.get("rough-radio")) {
+  customElements.define("rough-radio", RoughRadio);
+}

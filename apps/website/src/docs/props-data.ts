@@ -21,5 +21,48 @@ export const passesProp: PropDef = {
   description: "Number of overlapping rough.js strokes drawn (ink build-up look).",
 };
 
+export const directionProp: PropDef = {
+  name: "direction",
+  type: '"right" | "left" | "up" | "down"',
+  defaultValue: '"right"',
+  description: "Which way the arrow points.",
+};
+
+export const valueProp: PropDef = {
+  name: "value",
+  type: "number",
+  defaultValue: "0",
+  description: "Progress, 0-100.",
+};
+
+export const checkedProp: PropDef = {
+  name: "checked",
+  type: "boolean",
+  defaultValue: "false",
+  description: "Whether it's checked/selected. Reflected as a property too.",
+};
+
+export const disabledProp: PropDef = {
+  name: "disabled",
+  type: "boolean",
+  defaultValue: "false",
+  description: "Disables clicking/keyboard toggling and removes it from the tab order.",
+};
+
+export const nameProp: PropDef = {
+  name: "name",
+  type: "string",
+  defaultValue: "—",
+  description: "Radios sharing a name (within the same root) form a group — only one can be checked.",
+};
+
 export const lineProps: PropDef[] = [roughnessProp, passesProp, seedProp];
 export const shapeProps: PropDef[] = [roughnessProp, seedProp];
+export const arrowProps: PropDef[] = [directionProp, roughnessProp, passesProp, seedProp];
+export const progressProps: PropDef[] = [
+  valueProp,
+  roughnessProp,
+  { ...seedProp, defaultValue: "derived from value" },
+];
+export const checkboxProps: PropDef[] = [checkedProp, disabledProp, roughnessProp, seedProp];
+export const radioProps: PropDef[] = [nameProp, checkedProp, disabledProp, roughnessProp, seedProp];

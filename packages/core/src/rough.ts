@@ -47,11 +47,25 @@ export interface RoughGenerator {
     height: number,
     options?: Options,
   ): { d: string }[];
+  /** Only the fill texture strokes for an ellipse, without its outline. */
+  ellipseFill(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    options?: Options,
+  ): { d: string }[];
 }
 
 // Stateless aside from fixed config, so one instance is shared across every
 // generator wrapper instead of allocating a fresh rough.js generator per call.
 const generator = rough.generator();
+
+function toFillPaths(drawable: ReturnType<typeof generator.rectangle>): { d: string }[] {
+  return drawable.sets
+    .filter((set) => set.type === "fillSketch" || set.type === "fillPath")
+    .map((set) => ({ d: generator.opsToPath(set) }));
+}
 
 export function createRoughGenerator(seed: number): RoughGenerator {
   const withDefaults = (options?: Options): Options => ({
@@ -79,13 +93,10 @@ export function createRoughGenerator(seed: number): RoughGenerator {
     rectangleFill(x, y, width, height, options) {
       // `fill` just has to be truthy to make rough.js generate fill sets;
       // the actual color always comes from the caller's own CSS instead.
-      const drawable = generator.rectangle(x, y, width, height, {
-        ...withDefaults(options),
-        fill: "fill",
-      });
-      return drawable.sets
-        .filter((set) => set.type === "fillSketch" || set.type === "fillPath")
-        .map((set) => ({ d: generator.opsToPath(set) }));
+      return toFillPaths(generator.rectangle(x, y, width, height, { ...withDefaults(options), fill: "fill" }));
+    },
+    ellipseFill(x, y, width, height, options) {
+      return toFillPaths(generator.ellipse(x, y, width, height, { ...withDefaults(options), fill: "fill" }));
     },
   };
 }

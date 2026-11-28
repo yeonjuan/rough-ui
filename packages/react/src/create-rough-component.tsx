@@ -16,7 +16,7 @@ export interface RoughLineProps extends RoughShapeProps {
   passes?: number;
 }
 
-function applyAttributes(element: HTMLElement, attrs: Record<string, number | undefined>): void {
+function applyAttributes(element: HTMLElement, attrs: Record<string, number | string | undefined>): void {
   for (const [name, value] of Object.entries(attrs)) {
     if (value === undefined) element.removeAttribute(name);
     else element.setAttribute(name, String(value));
@@ -36,7 +36,7 @@ function setRef<T>(ref: Ref<T> | undefined, value: T | null): void {
  */
 export function createRoughComponent<P extends RoughShapeProps>(
   tagName: string,
-  pickAttributes: (props: P) => Record<string, number | undefined>,
+  pickAttributes: (props: P) => Record<string, number | string | undefined>,
 ) {
   return forwardRef<HTMLElement, P>(function RoughComponent(props, forwardedRef) {
     const { className, style, children } = props;

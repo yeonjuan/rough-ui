@@ -3,7 +3,7 @@ import { DocSection } from "./DocSection.js";
 import { CodeBlock } from "./CodeBlock.js";
 import { Preview } from "./Preview.js";
 import { PropsTable } from "./PropsTable.js";
-import { lineProps, shapeProps } from "./props-data.js";
+import { lineProps, shapeProps, arrowProps, progressProps, checkboxProps, radioProps } from "./props-data.js";
 import { DocsLayout } from "./DocsLayout.js";
 
 export function WebComponentsDocs() {
@@ -115,6 +115,86 @@ export function WebComponentsDocs() {
           <rough-highlight seed="3">seed=3</rough-highlight>
         </Preview>
         <PropsTable rows={shapeProps} />
+      </DocSection>
+
+      <DocSection id="rough-arrow" title="<rough-arrow>">
+        <p>
+          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other elements it has no slotted content —
+          size it with CSS <code>width</code>/<code>height</code> and point it with <code>direction</code>.
+        </p>
+        <CodeBlock
+          code={`<rough-arrow direction="right"></rough-arrow>
+<rough-arrow direction="down"></rough-arrow>
+<rough-arrow direction="left"></rough-arrow>
+<rough-arrow direction="up"></rough-arrow>`}
+        />
+        <Preview>
+          <rough-arrow direction="right"></rough-arrow>
+          <rough-arrow direction="down"></rough-arrow>
+          <rough-arrow direction="left"></rough-arrow>
+          <rough-arrow direction="up"></rough-arrow>
+        </Preview>
+        <PropsTable rows={arrowProps} />
+      </DocSection>
+
+      <DocSection id="rough-progress" title="<rough-progress>">
+        <p>
+          Draws a hand-drawn progress bar: a rough rectangle track with a hachure-filled bar inside it. Has no
+          slotted content — size it with CSS <code>width</code>/<code>height</code>.
+        </p>
+        <CodeBlock
+          code={`<rough-progress value="30"></rough-progress>
+<rough-progress value="65"></rough-progress>
+<rough-progress value="100"></rough-progress>`}
+        />
+        <Preview>
+          <rough-progress value="30"></rough-progress>
+          <rough-progress value="65"></rough-progress>
+          <rough-progress value="100"></rough-progress>
+        </Preview>
+        <PropsTable rows={progressProps} />
+      </DocSection>
+
+      <DocSection id="rough-checkbox" title="<rough-checkbox>">
+        <p>
+          A hand-drawn checkbox — a rough box that gets a scribbled checkmark when checked. Behaves like a real
+          checkbox: click or press Space to toggle, listen for <code>change</code>.
+        </p>
+        <CodeBlock
+          code={`<rough-checkbox>Subscribe</rough-checkbox>
+<rough-checkbox checked>Already checked</rough-checkbox>
+<rough-checkbox disabled>Disabled</rough-checkbox>`}
+        />
+        <Preview>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <rough-checkbox>Subscribe</rough-checkbox>
+            <rough-checkbox checked>Already checked</rough-checkbox>
+            <rough-checkbox disabled>Disabled</rough-checkbox>
+          </div>
+        </Preview>
+        <PropsTable rows={checkboxProps} />
+      </DocSection>
+
+      <DocSection id="rough-radio" title="<rough-radio>">
+        <p>
+          A hand-drawn radio button — a rough circle that gets a scribbled dot when selected. Radios sharing a{" "}
+          <code>name</code> form a group; selecting one deselects the others.
+        </p>
+        <CodeBlock
+          code={`<rough-radio name="size" checked>Small</rough-radio>
+<rough-radio name="size">Medium</rough-radio>
+<rough-radio name="size">Large</rough-radio>`}
+        />
+        <Preview>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <rough-radio name="wc-size-demo" checked>
+              Small
+            </rough-radio>
+            <rough-radio name="wc-size-demo">Medium</rough-radio>
+            <rough-radio name="wc-size-demo">Large</rough-radio>
+          </div>
+        </Preview>
+        <PropsTable rows={radioProps} />
       </DocSection>
     </DocsLayout>
   );

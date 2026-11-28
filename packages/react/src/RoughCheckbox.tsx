@@ -1,0 +1,61 @@
+import "@rough-ui/web-components";
+import { createElement, useEffect, useRef } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+interface RoughCheckboxElement extends HTMLElement {
+  checked: boolean;
+  disabled: boolean;
+}
+
+export interface RoughCheckboxProps {
+  /** Controlled checked state. Omit and use `onChange` for uncontrolled use. */
+  checked?: boolean;
+  disabled?: boolean;
+  /** How much the line/border wobbles. */
+  roughness?: number;
+  /** Fixes the jitter so the same input always draws the same shape. */
+  seed?: number;
+  onChange?: (checked: boolean) => void;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+}
+
+/** React wrapper around `<rough-checkbox>`. */
+export function RoughCheckbox({
+  checked,
+  disabled,
+  roughness,
+  seed,
+  onChange,
+  className,
+  style,
+  children,
+}: RoughCheckboxProps) {
+  const ref = useRef<RoughCheckboxElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (el && checked !== undefined) el.checked = checked;
+  }, [checked]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.disabled = Boolean(disabled);
+    if (roughness === undefined) el.removeAttribute("roughness");
+    else el.setAttribute("roughness", String(roughness));
+    if (seed === undefined) el.removeAttribute("seed");
+    else el.setAttribute("seed", String(seed));
+  });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onChange) return;
+    const handleChange = () => onChange(el.checked);
+    el.addEventListener("change", handleChange);
+    return () => el.removeEventListener("change", handleChange);
+  }, [onChange]);
+
+  return createElement("rough-checkbox", { ref, class: className, style } as Record<string, unknown>, children);
+}

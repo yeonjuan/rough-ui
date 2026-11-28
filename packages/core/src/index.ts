@@ -17,6 +17,12 @@ export {
   type CrossedOutPath,
 } from "./crossed-out.js";
 export {
+  createArrowPaths,
+  type ArrowOptions,
+  type ArrowPath,
+  type ArrowDirection,
+} from "./arrow.js";
+export {
   createRoughGenerator,
   type RoughGenerator,
   type RoughOptions,

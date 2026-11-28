@@ -17,3 +17,7 @@ export { RoughUnderline } from "./rough-underline.js";
 export { RoughBox } from "./rough-box.js";
 export { RoughCircle } from "./rough-circle.js";
 export { RoughHighlight } from "./rough-highlight.js";
+export { RoughArrow } from "./rough-arrow.js";
+export { RoughProgress } from "./rough-progress.js";
+export { RoughCheckbox } from "./rough-checkbox.js";
+export { RoughRadio } from "./rough-radio.js";

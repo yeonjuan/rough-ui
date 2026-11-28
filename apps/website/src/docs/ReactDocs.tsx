@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   RoughStrikethrough,
   RoughCrossedOut,
@@ -5,15 +6,21 @@ import {
   RoughBox,
   RoughCircle,
   RoughHighlight,
+  RoughArrow,
+  RoughProgress,
+  RoughCheckbox,
+  RoughRadio,
 } from "@rough-ui/react";
 import { DocSection } from "./DocSection.js";
 import { CodeBlock } from "./CodeBlock.js";
 import { Preview } from "./Preview.js";
 import { PropsTable } from "./PropsTable.js";
-import { lineProps, shapeProps } from "./props-data.js";
+import { lineProps, shapeProps, arrowProps, progressProps, checkboxProps, radioProps } from "./props-data.js";
 import { DocsLayout } from "./DocsLayout.js";
 
 export function ReactDocs() {
+  const [checked, setChecked] = useState(true);
+  const [size, setSize] = useState("small");
   return (
     <DocsLayout>
       <DocSection id="getting-started" title="Getting Started">
@@ -118,6 +125,99 @@ export function ReactDocs() {
           <RoughHighlight seed={3}>seed=3</RoughHighlight>
         </Preview>
         <PropsTable rows={shapeProps} />
+      </DocSection>
+
+      <DocSection id="rough-arrow" title="RoughArrow">
+        <p>
+          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other components it takes no children — size
+          it with <code>className</code>/<code>style</code> and point it with <code>direction</code>.
+        </p>
+        <CodeBlock
+          code={`<RoughArrow direction="right" />
+<RoughArrow direction="down" />
+<RoughArrow direction="left" />
+<RoughArrow direction="up" />`}
+        />
+        <Preview>
+          <RoughArrow direction="right" />
+          <RoughArrow direction="down" />
+          <RoughArrow direction="left" />
+          <RoughArrow direction="up" />
+        </Preview>
+        <PropsTable rows={arrowProps} />
+      </DocSection>
+
+      <DocSection id="rough-progress" title="RoughProgress">
+        <p>
+          Draws a hand-drawn progress bar: a rough rectangle track with a hachure-filled bar inside it. Takes no
+          children — size it with <code>className</code>/<code>style</code>.
+        </p>
+        <CodeBlock
+          code={`<RoughProgress value={30} />
+<RoughProgress value={65} />
+<RoughProgress value={100} />`}
+        />
+        <Preview>
+          <RoughProgress value={30} />
+          <RoughProgress value={65} />
+          <RoughProgress value={100} />
+        </Preview>
+        <PropsTable rows={progressProps} />
+      </DocSection>
+
+      <DocSection id="rough-checkbox" title="RoughCheckbox">
+        <p>
+          A hand-drawn checkbox — a rough box that gets a scribbled checkmark when checked. Pass <code>checked</code>{" "}
+          + <code>onChange</code> to control it, or leave <code>checked</code> unset for an uncontrolled checkbox.
+        </p>
+        <CodeBlock
+          code={`const [checked, setChecked] = useState(true);
+
+<RoughCheckbox checked={checked} onChange={setChecked}>
+  Subscribe
+</RoughCheckbox>
+<RoughCheckbox disabled>Disabled</RoughCheckbox>`}
+        />
+        <Preview>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <RoughCheckbox checked={checked} onChange={setChecked}>
+              Subscribe ({checked ? "on" : "off"})
+            </RoughCheckbox>
+            <RoughCheckbox disabled>Disabled</RoughCheckbox>
+          </div>
+        </Preview>
+        <PropsTable rows={checkboxProps} />
+      </DocSection>
+
+      <DocSection id="rough-radio" title="RoughRadio">
+        <p>
+          A hand-drawn radio button — a rough circle that gets a scribbled dot when selected. Radios sharing a{" "}
+          <code>name</code> form a group; selecting one deselects the others.
+        </p>
+        <CodeBlock
+          code={`const [size, setSize] = useState("small");
+
+{["small", "medium", "large"].map((option) => (
+  <RoughRadio
+    key={option}
+    name="size"
+    checked={size === option}
+    onChange={() => setSize(option)}
+  >
+    {option}
+  </RoughRadio>
+))}`}
+        />
+        <Preview>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {["small", "medium", "large"].map((option) => (
+              <RoughRadio key={option} name="react-size-demo" checked={size === option} onChange={() => setSize(option)}>
+                {option}
+              </RoughRadio>
+            ))}
+          </div>
+        </Preview>
+        <PropsTable rows={radioProps} />
       </DocSection>
     </DocsLayout>
   );
