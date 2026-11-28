@@ -75,7 +75,8 @@ export class RoughBox extends HTMLElement {
   private render(force = false): void {
     const { width, height } = this.getBoundingClientRect();
     if (width === 0 || height === 0) return;
-    if (!force && width === this.lastWidth && height === this.lastHeight) return;
+    if (!force && width === this.lastWidth && height === this.lastHeight)
+      return;
     this.lastWidth = width;
     this.lastHeight = height;
 
@@ -83,7 +84,8 @@ export class RoughBox extends HTMLElement {
 
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
+    const seed =
+      seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
 
     const generator = createRoughGenerator(seed);
     const paths = generator.rectangle(

@@ -49,7 +49,11 @@ export function createTextLinePaths(width: number, y: number, options: TextLineO
   const paths: TextLinePath[] = [];
   for (let i = 0; i < passes; i++) {
     const passSeed = Math.floor(random() * 2 ** 31);
-    const line = generator.line(x1, y, x2, y, { roughness, bowing: 1.2, seed: passSeed })[0];
+    const line = generator.line(x1, y, x2, y, {
+      roughness,
+      bowing: 1.2,
+      seed: passSeed,
+    })[0];
     if (!line) continue;
 
     paths.push({

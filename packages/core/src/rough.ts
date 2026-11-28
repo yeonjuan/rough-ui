@@ -15,9 +15,27 @@ const DEFAULTS: Options = {
  * jitters consistently with the others in the same component instance.
  */
 export interface RoughGenerator {
-  rectangle(x: number, y: number, width: number, height: number, options?: Options): PathInfo[];
-  line(x1: number, y1: number, x2: number, y2: number, options?: Options): PathInfo[];
-  ellipse(x: number, y: number, width: number, height: number, options?: Options): PathInfo[];
+  rectangle(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    options?: Options,
+  ): PathInfo[];
+  line(
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    options?: Options,
+  ): PathInfo[];
+  ellipse(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    options?: Options,
+  ): PathInfo[];
 }
 
 // Stateless aside from fixed config, so one instance is shared across every
@@ -25,17 +43,27 @@ export interface RoughGenerator {
 const generator = rough.generator();
 
 export function createRoughGenerator(seed: number): RoughGenerator {
-  const withDefaults = (options?: Options): Options => ({ ...DEFAULTS, seed, ...options });
+  const withDefaults = (options?: Options): Options => ({
+    ...DEFAULTS,
+    seed,
+    ...options,
+  });
 
   return {
     rectangle(x, y, width, height, options) {
-      return generator.toPaths(generator.rectangle(x, y, width, height, withDefaults(options)));
+      return generator.toPaths(
+        generator.rectangle(x, y, width, height, withDefaults(options)),
+      );
     },
     line(x1, y1, x2, y2, options) {
-      return generator.toPaths(generator.line(x1, y1, x2, y2, withDefaults(options)));
+      return generator.toPaths(
+        generator.line(x1, y1, x2, y2, withDefaults(options)),
+      );
     },
     ellipse(x, y, width, height, options) {
-      return generator.toPaths(generator.ellipse(x, y, width, height, withDefaults(options)));
+      return generator.toPaths(
+        generator.ellipse(x, y, width, height, withDefaults(options)),
+      );
     },
   };
 }

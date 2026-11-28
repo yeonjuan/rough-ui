@@ -6,5 +6,14 @@ export {
   type StrikethroughOptions,
   type StrikethroughPath,
 } from "./strikethrough.js";
-export { createUnderlinePaths, type UnderlineOptions, type UnderlinePath } from "./underline.js";
-export { createRoughGenerator, type RoughGenerator, type RoughOptions, type PathInfo } from "./rough.js";
+export {
+  createUnderlinePaths,
+  type UnderlineOptions,
+  type UnderlinePath,
+} from "./underline.js";
+export {
+  createRoughGenerator,
+  type RoughGenerator,
+  type RoughOptions,
+  type PathInfo,
+} from "./rough.js";

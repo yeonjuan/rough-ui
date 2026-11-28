@@ -1,4 +1,8 @@
-import { createTextLinePaths, type TextLineOptions, type TextLinePath } from "./text-line.js";
+import {
+  createTextLinePaths,
+  type TextLineOptions,
+  type TextLinePath,
+} from "./text-line.js";
 
 export type UnderlineOptions = TextLineOptions;
 export type UnderlinePath = TextLinePath;
@@ -17,5 +21,9 @@ export function createUnderlinePaths(
   height: number,
   options: UnderlineOptions = {},
 ): UnderlinePath[] {
-  return createTextLinePaths(width, Math.max(height - BOTTOM_INSET, 0), options);
+  return createTextLinePaths(
+    width,
+    Math.max(height - BOTTOM_INSET, 0),
+    options,
+  );
 }

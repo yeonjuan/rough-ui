@@ -1,4 +1,8 @@
-import { createTextLinePaths, type TextLineOptions, type TextLinePath } from "./text-line.js";
+import {
+  createTextLinePaths,
+  type TextLineOptions,
+  type TextLinePath,
+} from "./text-line.js";
 
 export type StrikethroughOptions = TextLineOptions;
 export type StrikethroughPath = TextLinePath;

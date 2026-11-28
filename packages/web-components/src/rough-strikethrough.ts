@@ -64,7 +64,9 @@ export class RoughStrikethrough extends HTMLElement {
     shadow.innerHTML = TEMPLATE;
     this.svg = shadow.querySelector("svg") as SVGSVGElement;
     this.group = shadow.querySelector("g") as SVGGElement;
-    this.turbulence = shadow.querySelector("feTurbulence") as SVGFETurbulenceElement;
+    this.turbulence = shadow.querySelector(
+      "feTurbulence",
+    ) as SVGFETurbulenceElement;
     this.resizeObserver = new ResizeObserver(() => this.render());
   }
 
@@ -84,7 +86,8 @@ export class RoughStrikethrough extends HTMLElement {
   private render(force = false): void {
     const { width, height } = this.getBoundingClientRect();
     if (width === 0 || height === 0) return;
-    if (!force && width === this.lastWidth && height === this.lastHeight) return;
+    if (!force && width === this.lastWidth && height === this.lastHeight)
+      return;
     this.lastWidth = width;
     this.lastHeight = height;
 
@@ -93,9 +96,14 @@ export class RoughStrikethrough extends HTMLElement {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const passes = Number(this.getAttribute("passes") ?? 2);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
+    const seed =
+      seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
 
-    const paths = createStrikethroughPaths(width, height, { roughness, passes, seed });
+    const paths = createStrikethroughPaths(width, height, {
+      roughness,
+      passes,
+      seed,
+    });
     this.turbulence.setAttribute("seed", String(Math.abs(seed) % 300));
 
     this.group.replaceChildren(
@@ -112,6 +120,9 @@ export class RoughStrikethrough extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-strikethrough")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-strikethrough")
+) {
   customElements.define("rough-strikethrough", RoughStrikethrough);
 }
