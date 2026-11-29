@@ -3,7 +3,7 @@ import { createRoughGenerator, hashString } from "@rough-ui/core";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const SIZE = 20;
 const INSET = 2;
-const DOT_SIZE = SIZE * 0.4;
+const DOT_SIZE = SIZE * 0.48;
 
 const TEMPLATE = `
   <style>
@@ -38,6 +38,9 @@ const TEMPLATE = `
       stroke: var(--rough-stroke-color);
       stroke-width: var(--rough-stroke-width);
       stroke-linecap: round;
+    }
+    path.dot {
+      stroke-width: calc(var(--rough-stroke-width) * 1.6);
     }
   </style>
   <span class="circle-wrap">
@@ -154,11 +157,12 @@ export class RoughRadio extends HTMLElement {
     if (this.checked) {
       const dotPaths = generator.ellipseFill(SIZE / 2, SIZE / 2, DOT_SIZE, DOT_SIZE, {
         roughness,
-        hachureGap: 1.5,
+        hachureGap: 0.9,
       });
       this.dotGroup.replaceChildren(
         ...dotPaths.map(({ d }) => {
           const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("class", "dot");
           path.setAttribute("d", d);
           return path;
         }),

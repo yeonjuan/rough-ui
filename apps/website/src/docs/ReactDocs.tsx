@@ -18,6 +18,33 @@ import { PropsTable } from "./PropsTable.js";
 import { lineProps, shapeProps, arrowProps, progressProps, checkboxProps, radioProps } from "./props-data.js";
 import { DocsLayout } from "./DocsLayout.js";
 
+function ProgressDemo() {
+  const [value, setValue] = useState(50);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={value}
+        onChange={(event) => setValue(Number(event.target.value))}
+      />
+      <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <code>{"<progress>"}</code>
+          <progress value={value} max={100} />
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <code>RoughProgress</code>
+          <RoughProgress value={value} />
+        </label>
+        <span>{value}%</span>
+      </div>
+    </div>
+  );
+}
+
 export function ReactDocs() {
   const [checked, setChecked] = useState(true);
   const [size, setSize] = useState("small");
@@ -161,6 +188,10 @@ export function ReactDocs() {
           <RoughProgress value={30} />
           <RoughProgress value={65} />
           <RoughProgress value={100} />
+        </Preview>
+        <p>Drag to compare against a native HTML progress bar:</p>
+        <Preview>
+          <ProgressDemo />
         </Preview>
         <PropsTable rows={progressProps} />
       </DocSection>

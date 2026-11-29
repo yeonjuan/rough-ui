@@ -100,7 +100,9 @@ export class RoughProgress extends HTMLElement {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const value = Math.min(Math.max(Number(this.getAttribute("value") ?? 0), 0), 100);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(String(value));
+    // Not derived from `value` — the track should stay the same shape as the
+    // bar grows, not redraw its jitter on every change.
+    const seed = seedAttr !== null ? Number(seedAttr) : hashString("rough-progress");
     this.setAttribute("aria-valuenow", String(value));
 
     const innerWidth = Math.max(width - INSET * 2, 1);

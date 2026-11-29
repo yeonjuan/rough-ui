@@ -62,7 +62,7 @@ export const arrowProps: PropDef[] = [directionProp, roughnessProp, passesProp, 
 export const progressProps: PropDef[] = [
   valueProp,
   roughnessProp,
-  { ...seedProp, defaultValue: "derived from value" },
+  { ...seedProp, defaultValue: "fixed (track stays put as value changes)" },
 ];
 export const checkboxProps: PropDef[] = [checkedProp, disabledProp, roughnessProp, seedProp];
 export const radioProps: PropDef[] = [nameProp, checkedProp, disabledProp, roughnessProp, seedProp];
