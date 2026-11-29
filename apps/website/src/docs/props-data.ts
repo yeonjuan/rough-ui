@@ -74,16 +74,38 @@ export const tooltipTextProp: PropDef = {
   description: "The tooltip's content.",
 };
 
-export const tooltipSideProp: PropDef = {
-  name: "side",
+export const tooltipPlacementProp: PropDef = {
+  name: "placement",
   type: '"top" | "bottom" | "left" | "right"',
   defaultValue: '"top"',
-  description: "Preferred placement relative to the trigger. Flips to the opposite side if there's no room.",
+  description: "Preferred side relative to the trigger. Flips to the opposite side if there's no room.",
 };
 
 export const tooltipProps: PropDef[] = [
   tooltipTextProp,
-  tooltipSideProp,
+  tooltipPlacementProp,
+  roughnessProp,
+  { ...seedProp, defaultValue: "derived from text" },
+];
+
+export const calloutTypeProp: PropDef = {
+  name: "type",
+  type: '"line" | "arrow"',
+  defaultValue: '"line"',
+  description: "The connector style linking the note to the target.",
+};
+
+export const calloutPlacementProp: PropDef = {
+  name: "placement",
+  type: '"top" | "bottom" | "left" | "right" | "top-left" | "top-right" | "bottom-left" | "bottom-right"',
+  defaultValue: '"top"',
+  description: "Preferred placement relative to the target. Flips (per axis, for diagonals) if there's no room.",
+};
+
+export const calloutProps: PropDef[] = [
+  { ...tooltipTextProp, description: "The callout's content." },
+  calloutTypeProp,
+  calloutPlacementProp,
   roughnessProp,
   { ...seedProp, defaultValue: "derived from text" },
 ];

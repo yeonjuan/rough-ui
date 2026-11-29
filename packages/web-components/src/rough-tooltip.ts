@@ -2,8 +2,8 @@ import { createRoughGenerator, hashString } from "@rough-ui/core";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-type Side = "top" | "bottom" | "left" | "right";
-const SIDES: Side[] = ["top", "bottom", "left", "right"];
+type Placement = "top" | "bottom" | "left" | "right";
+const PLACEMENTS: Placement[] = ["top", "bottom", "left", "right"];
 
 const BOX_INSET = 2;
 const TAIL_LENGTH = 8;
@@ -66,13 +66,13 @@ const TEMPLATE = `
 
 /**
  * `<rough-tooltip>` wraps a trigger (its slotted content) and shows a
- * hand-drawn speech-bubble tooltip near it on hover/focus. `side` is the
- * preferred placement; it flips to the opposite side when there isn't
+ * hand-drawn speech-bubble tooltip near it on hover/focus. `placement` is
+ * the preferred side; it flips to the opposite side when there isn't
  * enough viewport room, and the tail stays pointed at the trigger even if
  * the bubble has to shift to stay on screen.
  */
 export class RoughTooltip extends HTMLElement {
-  static readonly observedAttributes = ["text", "side", "roughness", "seed"];
+  static readonly observedAttributes = ["text", "placement", "roughness", "seed"];
 
   private readonly bubble: HTMLDivElement;
   private readonly svg: SVGSVGElement;
@@ -131,8 +131,8 @@ export class RoughTooltip extends HTMLElement {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const preferredAttr = this.getAttribute("side");
-    const preferred: Side = SIDES.includes(preferredAttr as Side) ? (preferredAttr as Side) : "top";
+    const preferredAttr = this.getAttribute("placement");
+    const preferred: Placement = PLACEMENTS.includes(preferredAttr as Placement) ? (preferredAttr as Placement) : "top";
     let side = preferred;
 
     if (preferred === "top" || preferred === "bottom") {
@@ -175,7 +175,7 @@ export class RoughTooltip extends HTMLElement {
     this.draw(bubbleWidth, bubbleHeight, side, tailMain);
   }
 
-  private draw(width: number, height: number, side: Side, tailMain: number): void {
+  private draw(width: number, height: number, side: Placement, tailMain: number): void {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
     const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.getAttribute("text") ?? "tooltip");
@@ -202,7 +202,7 @@ function clamp(value: number, min: number, max: number): number {
  * drawn as a single rough.js polygon so the box and tail read as one shape
  * instead of two overlapping outlines.
  */
-function outlinePoints(width: number, height: number, side: Side, tailMain: number): [number, number][] {
+function outlinePoints(width: number, height: number, side: Placement, tailMain: number): [number, number][] {
   const left = BOX_INSET;
   const right = width - BOX_INSET;
   const top = BOX_INSET;

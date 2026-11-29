@@ -22,3 +22,5 @@ export { RoughProgress } from "./rough-progress.js";
 export { RoughCheckbox } from "./rough-checkbox.js";
 export { RoughRadio } from "./rough-radio.js";
 export { RoughTooltip } from "./rough-tooltip.js";
+export { RoughSwitch } from "./rough-switch.js";
+export { RoughCallout } from "./rough-callout.js";

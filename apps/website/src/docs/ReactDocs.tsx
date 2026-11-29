@@ -11,6 +11,8 @@ import {
   RoughCheckbox,
   RoughRadio,
   RoughTooltip,
+  RoughSwitch,
+  RoughCallout,
 } from "@rough-ui/react";
 import { DocSection } from "./DocSection.js";
 import { CodeBlock } from "./CodeBlock.js";
@@ -24,6 +26,7 @@ import {
   checkboxProps,
   radioProps,
   tooltipProps,
+  calloutProps,
 } from "./props-data.js";
 import { DocsLayout } from "./DocsLayout.js";
 
@@ -57,6 +60,7 @@ function ProgressDemo() {
 export function ReactDocs() {
   const [checked, setChecked] = useState(true);
   const [size, setSize] = useState("small");
+  const [notifications, setNotifications] = useState(true);
   return (
     <DocsLayout>
       <DocSection id="getting-started" title="Getting Started">
@@ -263,35 +267,97 @@ export function ReactDocs() {
       <DocSection id="rough-tooltip" title="RoughTooltip">
         <p>
           Wraps a trigger (its children) and shows a hand-drawn speech-bubble tooltip near it on hover or focus.{" "}
-          <code>side</code> is the preferred placement — it flips to the opposite side when there isn't enough room,
+          <code>placement</code> is the preferred side — it flips to the opposite side when there isn't enough room,
           and the tail stays pointed at the trigger even if the bubble has to shift to stay on screen. Press Escape
           to dismiss.
         </p>
         <CodeBlock
-          code={`<RoughTooltip text="Appears above" side="top">
+          code={`<RoughTooltip text="Appears above" placement="top">
   <button>Top</button>
 </RoughTooltip>
-<RoughTooltip text="Appears below" side="bottom">
+<RoughTooltip text="Appears below" placement="bottom">
   <button>Bottom</button>
 </RoughTooltip>`}
         />
         <Preview>
           <div style={{ display: "flex", gap: 24, padding: "40px 0" }}>
-            <RoughTooltip text="Appears above" side="top">
+            <RoughTooltip text="Appears above" placement="top">
               <button>Top</button>
             </RoughTooltip>
-            <RoughTooltip text="Appears below" side="bottom">
+            <RoughTooltip text="Appears below" placement="bottom">
               <button>Bottom</button>
             </RoughTooltip>
-            <RoughTooltip text="Appears to the left" side="left">
+            <RoughTooltip text="Appears to the left" placement="left">
               <button>Left</button>
             </RoughTooltip>
-            <RoughTooltip text="Appears to the right" side="right">
+            <RoughTooltip text="Appears to the right" placement="right">
               <button>Right</button>
             </RoughTooltip>
           </div>
         </Preview>
         <PropsTable rows={tooltipProps} />
+      </DocSection>
+
+      <DocSection id="rough-switch" title="RoughSwitch">
+        <p>
+          A hand-drawn toggle switch — a rough track with a knob that slides to the other side when toggled. Pass{" "}
+          <code>checked</code> + <code>onChange</code> to control it, or leave <code>checked</code> unset for an
+          uncontrolled switch.
+        </p>
+        <CodeBlock
+          code={`const [notifications, setNotifications] = useState(true);
+
+<RoughSwitch checked={notifications} onChange={setNotifications}>
+  Notifications
+</RoughSwitch>
+<RoughSwitch disabled>Disabled</RoughSwitch>`}
+        />
+        <Preview>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <RoughSwitch checked={notifications} onChange={setNotifications}>
+              Notifications ({notifications ? "on" : "off"})
+            </RoughSwitch>
+            <RoughSwitch disabled>Disabled</RoughSwitch>
+          </div>
+        </Preview>
+        <PropsTable rows={checkboxProps} />
+      </DocSection>
+
+      <DocSection id="rough-callout" title="RoughCallout">
+        <p>
+          Wraps a target (its children) and shows an always-visible hand-drawn note beside it, connected by a{" "}
+          <code>type</code>-styled connector — a plain <code>line</code> or an <code>arrow</code>.{" "}
+          <code>placement</code> also accepts diagonals (<code>top-left</code>, <code>top-right</code>,{" "}
+          <code>bottom-left</code>, <code>bottom-right</code>). Unlike <code>RoughTooltip</code>, it doesn't wait for
+          hover/focus — it's always shown, flipping (per axis, for diagonals) if there isn't enough room.
+        </p>
+        <CodeBlock
+          code={`<RoughCallout text="Plain line" type="line" placement="top">
+  <button>Line</button>
+</RoughCallout>
+<RoughCallout text="Points with an arrow" type="arrow" placement="top">
+  <button>Arrow</button>
+</RoughCallout>
+<RoughCallout text="Diagonal placement" type="arrow" placement="top-right">
+  <button>Diagonal</button>
+</RoughCallout>`}
+        />
+        <Preview>
+          <div
+            style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 56, padding: "56px 40px 16px" }}
+          >
+            <RoughCallout text="Plain line" type="line" placement="top">
+              <button>Line</button>
+            </RoughCallout>
+            <RoughCallout text="Points with an arrow" type="arrow" placement="top">
+              <button>Arrow</button>
+            </RoughCallout>
+            <RoughCallout text="Diagonal placement" type="arrow" placement="top-right">
+              <button>Diagonal</button>
+            </RoughCallout>
+          </div>
+        </Preview>
+        <PropsTable rows={calloutProps} />
       </DocSection>
     </DocsLayout>
   );

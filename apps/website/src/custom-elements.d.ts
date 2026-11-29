@@ -37,7 +37,23 @@ type RoughRadioAttrs = RoughCheckboxAttrs & {
 
 type RoughTooltipAttrs = {
   text?: string;
-  side?: "top" | "bottom" | "left" | "right";
+  placement?: "top" | "bottom" | "left" | "right";
+  roughness?: string | number;
+  seed?: string | number;
+};
+
+type RoughCalloutAttrs = {
+  text?: string;
+  placement?:
+    | "top"
+    | "bottom"
+    | "left"
+    | "right"
+    | "top-left"
+    | "top-right"
+    | "bottom-left"
+    | "bottom-right";
+  type?: "line" | "arrow";
   roughness?: string | number;
   seed?: string | number;
 };
@@ -58,6 +74,8 @@ declare global {
       "rough-checkbox": RoughElement<RoughCheckboxAttrs>;
       "rough-radio": RoughElement<RoughRadioAttrs>;
       "rough-tooltip": RoughElement<RoughTooltipAttrs>;
+      "rough-switch": RoughElement<RoughCheckboxAttrs>;
+      "rough-callout": RoughElement<RoughCalloutAttrs>;
     }
   }
 }
