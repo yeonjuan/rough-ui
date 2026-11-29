@@ -66,3 +66,24 @@ export const progressProps: PropDef[] = [
 ];
 export const checkboxProps: PropDef[] = [checkedProp, disabledProp, roughnessProp, seedProp];
 export const radioProps: PropDef[] = [nameProp, checkedProp, disabledProp, roughnessProp, seedProp];
+
+export const tooltipTextProp: PropDef = {
+  name: "text",
+  type: "string",
+  defaultValue: "—",
+  description: "The tooltip's content.",
+};
+
+export const tooltipSideProp: PropDef = {
+  name: "side",
+  type: '"top" | "bottom" | "left" | "right"',
+  defaultValue: '"top"',
+  description: "Preferred placement relative to the trigger. Flips to the opposite side if there's no room.",
+};
+
+export const tooltipProps: PropDef[] = [
+  tooltipTextProp,
+  tooltipSideProp,
+  roughnessProp,
+  { ...seedProp, defaultValue: "derived from text" },
+];

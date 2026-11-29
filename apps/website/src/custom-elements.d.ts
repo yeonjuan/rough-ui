@@ -35,6 +35,13 @@ type RoughRadioAttrs = RoughCheckboxAttrs & {
   name?: string;
 };
 
+type RoughTooltipAttrs = {
+  text?: string;
+  side?: "top" | "bottom" | "left" | "right";
+  roughness?: string | number;
+  seed?: string | number;
+};
+
 type RoughElement<T> = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & T;
 
 declare global {
@@ -50,6 +57,7 @@ declare global {
       "rough-progress": RoughElement<RoughProgressAttrs>;
       "rough-checkbox": RoughElement<RoughCheckboxAttrs>;
       "rough-radio": RoughElement<RoughRadioAttrs>;
+      "rough-tooltip": RoughElement<RoughTooltipAttrs>;
     }
   }
 }

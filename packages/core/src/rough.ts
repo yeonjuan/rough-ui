@@ -36,6 +36,7 @@ export interface RoughGenerator {
     height: number,
     options?: Options,
   ): PathInfo[];
+  polygon(points: [number, number][], options?: Options): PathInfo[];
   /**
    * Only the fill texture (e.g. hachure) strokes for a rectangle, without
    * its outline — the scribbled lines a highlighter-style fill is made of.
@@ -89,6 +90,9 @@ export function createRoughGenerator(seed: number): RoughGenerator {
       return generator.toPaths(
         generator.ellipse(x, y, width, height, withDefaults(options)),
       );
+    },
+    polygon(points, options) {
+      return generator.toPaths(generator.polygon(points, withDefaults(options)));
     },
     rectangleFill(x, y, width, height, options) {
       // `fill` just has to be truthy to make rough.js generate fill sets;

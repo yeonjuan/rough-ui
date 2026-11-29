@@ -21,3 +21,4 @@ export { RoughArrow, type RoughArrowProps, type ArrowDirection } from "./RoughAr
 export { RoughProgress, type RoughProgressProps } from "./RoughProgress.js";
 export { RoughCheckbox, type RoughCheckboxProps } from "./RoughCheckbox.js";
 export { RoughRadio, type RoughRadioProps } from "./RoughRadio.js";
+export { RoughTooltip, type RoughTooltipProps, type TooltipSide } from "./RoughTooltip.js";

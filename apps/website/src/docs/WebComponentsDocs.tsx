@@ -4,7 +4,15 @@ import { DocSection } from "./DocSection.js";
 import { CodeBlock } from "./CodeBlock.js";
 import { Preview } from "./Preview.js";
 import { PropsTable } from "./PropsTable.js";
-import { lineProps, shapeProps, arrowProps, progressProps, checkboxProps, radioProps } from "./props-data.js";
+import {
+  lineProps,
+  shapeProps,
+  arrowProps,
+  progressProps,
+  checkboxProps,
+  radioProps,
+  tooltipProps,
+} from "./props-data.js";
 import { DocsLayout } from "./DocsLayout.js";
 
 /**
@@ -237,6 +245,38 @@ export function WebComponentsDocs() {
           </div>
         </Preview>
         <PropsTable rows={radioProps} />
+      </DocSection>
+
+      <DocSection id="rough-tooltip" title="<rough-tooltip>">
+        <p>
+          Wraps a trigger (its slotted content) and shows a hand-drawn speech-bubble tooltip near it on hover or
+          focus. <code>side</code> is the preferred placement — it flips to the opposite side when there isn't
+          enough room, and the tail stays pointed at the trigger even if the bubble has to shift to stay on screen.
+          Press Escape to dismiss.
+        </p>
+        <CodeBlock
+          code={`<rough-tooltip text="Appears above" side="top">Hover me</rough-tooltip>
+<rough-tooltip text="Appears below" side="bottom">Hover me</rough-tooltip>
+<rough-tooltip text="Appears to the left" side="left">Hover me</rough-tooltip>
+<rough-tooltip text="Appears to the right" side="right">Hover me</rough-tooltip>`}
+        />
+        <Preview>
+          <div style={{ display: "flex", gap: 24, padding: "40px 0" }}>
+            <rough-tooltip text="Appears above" side="top">
+              <button>Top</button>
+            </rough-tooltip>
+            <rough-tooltip text="Appears below" side="bottom">
+              <button>Bottom</button>
+            </rough-tooltip>
+            <rough-tooltip text="Appears to the left" side="left">
+              <button>Left</button>
+            </rough-tooltip>
+            <rough-tooltip text="Appears to the right" side="right">
+              <button>Right</button>
+            </rough-tooltip>
+          </div>
+        </Preview>
+        <PropsTable rows={tooltipProps} />
       </DocSection>
     </DocsLayout>
   );

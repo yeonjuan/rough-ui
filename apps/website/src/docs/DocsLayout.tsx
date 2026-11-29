@@ -12,6 +12,7 @@ const SECTIONS = [
   { id: "rough-progress", label: "Progress" },
   { id: "rough-checkbox", label: "Checkbox" },
   { id: "rough-radio", label: "Radio" },
+  { id: "rough-tooltip", label: "Tooltip" },
 ];
 
 function jumpTo(id: string, event: MouseEvent<HTMLAnchorElement>) {
