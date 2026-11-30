@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #fafafa;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+header.top h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+header.top nav a {
+  margin-left: 16px;
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+header.top nav a.active {
+  color: #000;
+  font-weight: 600;
+}
+
+.landing-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.landing-links a {
+  display: block;
+  padding: 16px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+}
+
+.landing-links a:hover {
+  border-color: #999;
+}
+
+.case {
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 28px;
+  background: #fff;
+}
+
+.case h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-family: ui-monospace, monospace;
+}
+
+.case .note {
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.case .demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.narrow {
+  width: 130px;
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.resizable {
+  resize: both;
+  overflow: auto;
+  border: 1px solid #ddd;
+  padding: 16px;
+  min-width: 120px;
+  min-height: 60px;
+  max-width: 100%;
+}
+
+.scroll-box {
+  width: 280px;
+  height: 160px;
+  overflow: auto;
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+.scroll-box .scroll-pad {
+  padding: 220px 180px;
+  width: max-content;
+}
+
+.theme-box {
+  background: #1b1b2f;
+  color: #eee;
+  padding: 20px;
+  border-radius: 8px;
+  --rough-stroke-color: #ffd166;
+  --rough-tooltip-bg: #2b2b45;
+  --rough-callout-bg: #2b2b45;
+}
+
+[dir="rtl"] {
+  font-family: system-ui, sans-serif;
+}
+
+button.control {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button.control:hover {
+  background: #f0f0f0;
+}

@@ -1,4 +1,5 @@
 import { createUnderlinePaths, hashString } from "@rough-ui/core";
+import { getLineRects } from "./text-lines.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -102,7 +103,8 @@ export class RoughUnderline extends HTMLElement {
     const seed =
       seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
 
-    const paths = createUnderlinePaths(width, height, {
+    const lines = getLineRects(this);
+    const paths = createUnderlinePaths(lines.length > 0 ? lines : [{ x: 0, y: 0, width, height }], {
       roughness,
       passes,
       seed,

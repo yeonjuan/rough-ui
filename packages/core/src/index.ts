@@ -11,6 +11,7 @@ export {
   type UnderlineOptions,
   type UnderlinePath,
 } from "./underline.js";
+export { type TextLineRect } from "./text-line.js";
 export {
   createCrossedOutPaths,
   type CrossedOutOptions,

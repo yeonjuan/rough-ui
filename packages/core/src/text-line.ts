@@ -6,7 +6,7 @@ export interface TextLineOptions {
   roughness?: number;
   /** Number of overlapping rough.js strokes drawn (ink build-up look). */
   passes?: number;
-  /** How far the line overshoots the box on each side. */
+  /** How far the line overshoots the line's own text on each side. */
   padding?: number;
   /** Fixes the jitter so the same input always draws the same line. */
   seed?: number;
@@ -21,6 +21,24 @@ export interface TextLinePath {
   opacity: number;
 }
 
+/** One visually-wrapped line of text to draw a stroke across, with the vertical position already resolved. */
+export interface TextLineBox {
+  /** Left edge of this line, relative to the box's own left edge. */
+  x: number;
+  /** Width of this line's own text (not the whole box — lines can differ, e.g. a shorter last line). */
+  width: number;
+  /** Where to draw the stroke vertically — already resolved by the caller (mid-line for strikethrough, near the bottom for underline). */
+  y: number;
+}
+
+/** One visually-wrapped line's own rect, as measured (e.g. via `Range.getClientRects()`). */
+export interface TextLineRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export const TEXT_LINE_DEFAULTS = {
   roughness: 1.5,
   passes: 3,
@@ -31,8 +49,9 @@ export const TEXT_LINE_DEFAULTS = {
  * Draws one or more rough.js strokes over the same segment, that together
  * read as a single hand-drawn line. `random` and `generator` are threaded in
  * (rather than created here) so callers drawing more than one segment — e.g.
- * crossed-out's two diagonals — share one continuous seed stream instead of
- * each segment repeating the same pass-seed sequence.
+ * crossed-out's two diagonals, or multiple wrapped lines — share one
+ * continuous seed stream instead of each segment repeating the same
+ * pass-seed sequence.
  */
 export function createLineStrokePasses(
   generator: RoughGenerator,
@@ -64,15 +83,14 @@ export function createLineStrokePasses(
 }
 
 /**
- * Builds one or more rough.js line strokes, all crossing the same `y`, that
- * together read as a single hand-drawn line — shared by strikethrough and
- * underline, which only differ in where they place `y` within the box.
+ * Builds one or more rough.js line strokes for each given `TextLineBox` —
+ * one per visually-wrapped line of text — so a strikethrough/underline
+ * follows the text through a line wrap instead of drawing a single stroke
+ * through the whole (multi-line) box. All lines and passes share one
+ * continuous seed stream, so they read as one hand, not independently
+ * re-rolled per line.
  */
-export function createTextLinePaths(
-  width: number,
-  y: number,
-  options: TextLineOptions = {},
-): TextLinePath[] {
+export function createTextLinePaths(lines: TextLineBox[], options: TextLineOptions = {}): TextLinePath[] {
   const roughness = options.roughness ?? TEXT_LINE_DEFAULTS.roughness;
   const passes = options.passes ?? TEXT_LINE_DEFAULTS.passes;
   const padding = options.padding ?? TEXT_LINE_DEFAULTS.padding;
@@ -80,5 +98,11 @@ export function createTextLinePaths(
   const random = createSeededRandom(seed);
   const generator = createRoughGenerator(seed);
 
-  return createLineStrokePasses(generator, random, -padding, y, width + padding, y, roughness, passes);
+  const paths: TextLinePath[] = [];
+  for (const line of lines) {
+    const x1 = line.x - padding;
+    const x2 = line.x + line.width + padding;
+    paths.push(...createLineStrokePasses(generator, random, x1, line.y, x2, line.y, roughness, passes));
+  }
+  return paths;
 }

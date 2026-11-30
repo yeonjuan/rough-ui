@@ -5,6 +5,7 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "playground": "pnpm --filter playground dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check-types": "turbo run check-types"
