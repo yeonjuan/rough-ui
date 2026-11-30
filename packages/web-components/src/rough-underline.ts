@@ -1,13 +1,16 @@
 import { createUnderlinePaths, hashString } from "@rough-ui/core";
 import { getLineRects } from "./text-lines.js";
+import {
+  attachTextDecorationOverlay,
+  type TextDecorationOverlay,
+} from "./text-decoration-overlay.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const TEMPLATE = `
   <style>
     :host {
-      position: relative;
-      display: inline-block;
+      display: inline;
       padding-bottom: 8px;
       --rough-stroke-width: 3px;
       --rough-stroke-color: currentColor;
@@ -18,9 +21,8 @@ const TEMPLATE = `
     }
     svg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
       overflow: visible;
       pointer-events: none;
     }
@@ -58,9 +60,7 @@ export class RoughUnderline extends HTMLElement {
   private readonly svg: SVGSVGElement;
   private readonly group: SVGGElement;
   private readonly turbulence: SVGFETurbulenceElement;
-  private readonly resizeObserver: ResizeObserver;
-  private lastWidth = 0;
-  private lastHeight = 0;
+  private overlay: TextDecorationOverlay | null = null;
 
   constructor() {
     super();
@@ -71,32 +71,28 @@ export class RoughUnderline extends HTMLElement {
     this.turbulence = shadow.querySelector(
       "feTurbulence",
     ) as SVGFETurbulenceElement;
-    this.resizeObserver = new ResizeObserver(() => this.render());
   }
 
   connectedCallback(): void {
-    this.resizeObserver.observe(this);
-    this.render(true);
+    this.overlay = attachTextDecorationOverlay(
+      this,
+      this.svg,
+      this.group,
+      (width, height) => this.draw(width, height),
+    );
+    this.overlay.requestUpdate(true);
   }
 
   disconnectedCallback(): void {
-    this.resizeObserver.disconnect();
+    this.overlay?.dispose();
+    this.overlay = null;
   }
 
   attributeChangedCallback(): void {
-    this.render(true);
+    this.overlay?.requestUpdate(true);
   }
 
-  private render(force = false): void {
-    const { width, height } = this.getBoundingClientRect();
-    if (width === 0 || height === 0) return;
-    if (!force && width === this.lastWidth && height === this.lastHeight)
-      return;
-    this.lastWidth = width;
-    this.lastHeight = height;
-
-    this.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-
+  private draw(width: number, height: number): void {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const passes = Number(this.getAttribute("passes") ?? 2);
     const seedAttr = this.getAttribute("seed");
@@ -120,8 +116,6 @@ export class RoughUnderline extends HTMLElement {
         return path;
       }),
     );
-
-    this.classList.add("rough-rendered");
   }
 }
 

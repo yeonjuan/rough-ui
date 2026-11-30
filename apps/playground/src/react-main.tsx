@@ -18,7 +18,8 @@ import "./style.css";
 
 const SAME_LENGTH_A = "Original text"; // 13 chars
 const SAME_LENGTH_B = "Swapped texts"; // 13 chars
-const DIFFERENT_LENGTH = "A much, much longer replacement string that changes the box's size";
+const DIFFERENT_LENGTH =
+  "A much, much longer replacement string that changes the box's size";
 
 function App() {
   const [swapText, setSwapText] = useState(SAME_LENGTH_A);
@@ -40,28 +41,41 @@ function App() {
       <section className="case">
         <h2>1. Line wrap</h2>
         <p className="note">
-          A narrow container forces the text to wrap to 2+ lines. Line-based decorations only know the box's overall
-          width/height, not where the text actually breaks — worth checking they still land somewhere reasonable
-          instead of cutting through the wrong spot.
+          A narrow container forces the text to wrap to 2+ lines. Line-based
+          decorations only know the box's overall width/height, not where the
+          text actually breaks — worth checking they still land somewhere
+          reasonable instead of cutting through the wrong spot.
         </p>
         <div className="demo">
           <div className="narrow">
-            <RoughStrikethrough>This text is long enough to wrap onto multiple lines</RoughStrikethrough>
+            This text is long{" "}
+            <RoughStrikethrough>enough to wrap onto </RoughStrikethrough>
+            multiple lines
           </div>
           <div className="narrow">
-            <RoughUnderline>This text is long enough to wrap onto multiple lines</RoughUnderline>
+            <RoughUnderline>
+              This text is long enough to wrap onto multiple lines
+            </RoughUnderline>
           </div>
           <div className="narrow">
-            <RoughCrossedOut>This text is long enough to wrap onto multiple lines</RoughCrossedOut>
+            <RoughCrossedOut>
+              This text is long enough to wrap onto multiple lines
+            </RoughCrossedOut>
           </div>
           <div className="narrow">
-            <RoughHighlight>This text is long enough to wrap onto multiple lines</RoughHighlight>
+            <RoughHighlight>
+              This text is long enough to wrap onto multiple lines
+            </RoughHighlight>
           </div>
           <div className="narrow">
-            <RoughBox>This text is long enough to wrap onto multiple lines</RoughBox>
+            <RoughBox>
+              This text is long enough to wrap onto multiple lines
+            </RoughBox>
           </div>
           <div className="narrow">
-            <RoughCircle>This text is long enough to wrap onto multiple lines</RoughCircle>
+            <RoughCircle>
+              This text is long enough to wrap onto multiple lines
+            </RoughCircle>
           </div>
         </div>
       </section>
@@ -69,8 +83,8 @@ function App() {
       <section className="case">
         <h2>2. Empty / whitespace-only content</h2>
         <p className="note">
-          No children at all — checks for zero-size guards and whether the default (content-derived) seed
-          computation chokes on an empty string.
+          No children at all — checks for zero-size guards and whether the
+          default (content-derived) seed computation chokes on an empty string.
         </p>
         <div className="demo">
           <RoughBox />
@@ -83,10 +97,15 @@ function App() {
 
       <section className="case">
         <h2>3. Long unbroken word (overflow, not wrap)</h2>
-        <p className="note">No spaces to wrap at, so the container should overflow instead — different failure mode than case 1.</p>
+        <p className="note">
+          No spaces to wrap at, so the container should overflow instead —
+          different failure mode than case 1.
+        </p>
         <div className="demo">
           <div className="narrow">
-            <RoughStrikethrough>Supercalifragilisticexpialidocious1234567890</RoughStrikethrough>
+            <RoughStrikethrough>
+              Supercalifragilisticexpialidocious1234567890
+            </RoughStrikethrough>
           </div>
           <div className="narrow">
             <RoughBox>Supercalifragilisticexpialidocious1234567890</RoughBox>
@@ -97,18 +116,27 @@ function App() {
       <section className="case">
         <h2>4. Dynamic content swap</h2>
         <p className="note">
-          Driven by React state this time (not raw DOM mutation) — same-length swaps shouldn't resize the box, so
-          confirm the underlying custom element still redraws (or doesn't) consistently with the vanilla version.
+          Driven by React state this time (not raw DOM mutation) — same-length
+          swaps shouldn't resize the box, so confirm the underlying custom
+          element still redraws (or doesn't) consistently with the vanilla
+          version.
         </p>
         <div className="demo">
           <RoughBox>{swapText}</RoughBox>
           <button
             className="control"
-            onClick={() => setSwapText((t) => (t === SAME_LENGTH_A ? SAME_LENGTH_B : SAME_LENGTH_A))}
+            onClick={() =>
+              setSwapText((t) =>
+                t === SAME_LENGTH_A ? SAME_LENGTH_B : SAME_LENGTH_A,
+              )
+            }
           >
             Same-length swap
           </button>
-          <button className="control" onClick={() => setSwapText(DIFFERENT_LENGTH)}>
+          <button
+            className="control"
+            onClick={() => setSwapText(DIFFERENT_LENGTH)}
+          >
             Different-length swap
           </button>
         </div>
@@ -117,12 +145,16 @@ function App() {
       <section className="case">
         <h2>5. Resizable container</h2>
         <p className="note">
-          Drag the resize handle (bottom-right corner) and confirm the rough border redraws live via{" "}
-          <code>ResizeObserver</code>.
+          Drag the resize handle (bottom-right corner) and confirm the rough
+          border redraws live via <code>ResizeObserver</code>.
         </p>
         <div className="demo">
           <div className="resizable">
-            <RoughBox style={{ display: "block", width: "100%", height: "100%" }}>Drag my corner →</RoughBox>
+            <RoughBox
+              style={{ display: "block", width: "100%", height: "100%" }}
+            >
+              Drag my corner →
+            </RoughBox>
           </div>
         </div>
       </section>
@@ -130,17 +162,23 @@ function App() {
       <section className="case">
         <h2>6. Nested components</h2>
         <p className="note">
-          Rough components wrapping other rough components — checks that shadow-DOM sizing/slotting doesn't conflict
-          when nested, same as the underlying custom elements.
+          Rough components wrapping other rough components — checks that
+          shadow-DOM sizing/slotting doesn't conflict when nested, same as the
+          underlying custom elements.
         </p>
         <div className="demo" style={{ marginBottom: 48 }}>
           <RoughBox>
-            A box containing <RoughStrikethrough>struck-through</RoughStrikethrough> text
+            A box containing{" "}
+            <RoughStrikethrough>struck-through</RoughStrikethrough> text
           </RoughBox>
           <RoughTooltip text="Tooltip wrapping a checkbox">
             <RoughCheckbox>Hover/focus me</RoughCheckbox>
           </RoughTooltip>
-          <RoughCallout text="Callout targeting a switch" type="arrow" placement="bottom">
+          <RoughCallout
+            text="Callout targeting a switch"
+            type="arrow"
+            placement="bottom"
+          >
             <RoughSwitch>Target switch</RoughSwitch>
           </RoughCallout>
         </div>
@@ -149,8 +187,9 @@ function App() {
       <section className="case">
         <h2>7. RTL</h2>
         <p className="note">
-          Positioning math uses physical (not logical) coordinates, so placement should look the same regardless of
-          text direction — confirm nothing mirrors unexpectedly.
+          Positioning math uses physical (not logical) coordinates, so placement
+          should look the same regardless of text direction — confirm nothing
+          mirrors unexpectedly.
         </p>
         <div className="demo" dir="rtl">
           <RoughStrikethrough>متن راست به چپ</RoughStrikethrough>
@@ -165,8 +204,9 @@ function App() {
       <section className="case">
         <h2>8. Custom theme (dark background)</h2>
         <p className="note">
-          Overriding <code>--rough-stroke-color</code>/<code>--rough-tooltip-bg</code>/
-          <code>--rough-callout-bg</code> on a dark container.
+          Overriding <code>--rough-stroke-color</code>/
+          <code>--rough-tooltip-bg</code>/<code>--rough-callout-bg</code> on a
+          dark container.
         </p>
         <div className="demo theme-box">
           <RoughBox>Themed box</RoughBox>
@@ -180,9 +220,10 @@ function App() {
       <section className="case">
         <h2>9. Scrolled container + viewport-edge flip</h2>
         <p className="note">
-          The target starts off-screen within the scroll area. Scroll around and confirm the tooltip (hover) and
-          callout (always-visible) reposition/flip correctly as they near the scroll container's edges and the real
-          viewport's edges.
+          The target starts off-screen within the scroll area. Scroll around and
+          confirm the tooltip (hover) and callout (always-visible)
+          reposition/flip correctly as they near the scroll container's edges
+          and the real viewport's edges.
         </p>
         <div className="demo">
           <div className="scroll-box">
@@ -190,7 +231,11 @@ function App() {
               <RoughTooltip text="Scroll-aware tooltip" placement="top">
                 <button>Hover me</button>
               </RoughTooltip>
-              <RoughCallout text="Scroll-aware callout" type="arrow" placement="right">
+              <RoughCallout
+                text="Scroll-aware callout"
+                type="arrow"
+                placement="right"
+              >
                 <button>Target</button>
               </RoughCallout>
             </div>
@@ -201,8 +246,9 @@ function App() {
       <section className="case">
         <h2>10. Disabled &amp; controlled state</h2>
         <p className="note">
-          Disabled states, plus a controlled <code>checked</code> + <code>onChange</code> pair to confirm re-sync
-          when the state changes from outside a direct click (e.g. a button).
+          Disabled states, plus a controlled <code>checked</code> +{" "}
+          <code>onChange</code> pair to confirm re-sync when the state changes
+          from outside a direct click (e.g. a button).
         </p>
         <div className="demo">
           <RoughCheckbox disabled>Disabled checkbox</RoughCheckbox>
@@ -220,8 +266,9 @@ function App() {
       <section className="case">
         <h2>11. Extreme font-size</h2>
         <p className="note">
-          Fixed-pixel-sized controls (checkbox/switch/arrow/progress) next to much larger text — checks whether they
-          read as proportionally too small.
+          Fixed-pixel-sized controls (checkbox/switch/arrow/progress) next to
+          much larger text — checks whether they read as proportionally too
+          small.
         </p>
         <div className="demo" style={{ fontSize: 32, alignItems: "center" }}>
           <RoughCheckbox>Big label</RoughCheckbox>
