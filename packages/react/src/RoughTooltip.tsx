@@ -1,5 +1,8 @@
 import "@rough-ui/web-components";
-import { createRoughComponent, type RoughShapeProps } from "./create-rough-component.js";
+import {
+  createRoughComponent,
+  type RoughShapeProps,
+} from "./create-rough-component.js";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
@@ -13,5 +16,10 @@ export interface RoughTooltipProps extends RoughShapeProps {
 /** React wrapper around `<rough-tooltip>`. Wraps a trigger (its children) and shows the bubble on hover/focus. */
 export const RoughTooltip = createRoughComponent<RoughTooltipProps>(
   "rough-tooltip",
-  ({ text, placement, roughness, seed }) => ({ text, placement, roughness, seed }),
+  ({ text, placement, roughness, seed }) => ({
+    text,
+    placement,
+    roughness,
+    seed,
+  }),
 );

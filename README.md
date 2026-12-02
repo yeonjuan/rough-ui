@@ -9,11 +9,11 @@ own content (or an explicit `seed` prop), so the same input always draws the sam
 
 ## Packages
 
-| Package                                                | Description                                            |
-| ------------------------------------------------------- | ------------------------------------------------------ |
-| [`@rough-ui/core`](./packages/core)                     | Framework-agnostic rendering core, wraps rough.js       |
+| Package                                                 | Description                                                      |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| [`@rough-ui/core`](./packages/core)                     | Framework-agnostic rendering core, wraps rough.js                |
 | [`@rough-ui/web-components`](./packages/web-components) | Framework-agnostic custom elements (no dependencies beyond core) |
-| [`@rough-ui/react`](./packages/react)                   | React component wrappers around the custom elements    |
+| [`@rough-ui/react`](./packages/react)                   | React component wrappers around the custom elements              |
 
 ## Components
 
@@ -38,8 +38,7 @@ import "@rough-ui/web-components";
 ```
 
 ```html
-<rough-box>Hello</rough-box>
-<rough-strikethrough>Done</rough-strikethrough>
+<rough-box>Hello</rough-box> <rough-strikethrough>Done</rough-strikethrough>
 ```
 
 ### React

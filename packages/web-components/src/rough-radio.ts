@@ -59,7 +59,13 @@ const TEMPLATE = `
  * radio inputs.
  */
 export class RoughRadio extends HTMLElement {
-  static readonly observedAttributes = ["checked", "disabled", "name", "roughness", "seed"];
+  static readonly observedAttributes = [
+    "checked",
+    "disabled",
+    "name",
+    "roughness",
+    "seed",
+  ];
 
   private readonly circleGroup: SVGGElement;
   private readonly dotGroup: SVGGElement;
@@ -142,10 +148,19 @@ export class RoughRadio extends HTMLElement {
 
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "radio");
+    const seed =
+      seedAttr !== null
+        ? Number(seedAttr)
+        : hashString(this.textContent ?? "radio");
     const generator = createRoughGenerator(seed);
 
-    const circlePaths = generator.ellipse(SIZE / 2, SIZE / 2, SIZE - INSET * 2, SIZE - INSET * 2, { roughness });
+    const circlePaths = generator.ellipse(
+      SIZE / 2,
+      SIZE / 2,
+      SIZE - INSET * 2,
+      SIZE - INSET * 2,
+      { roughness },
+    );
     this.circleGroup.replaceChildren(
       ...circlePaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -155,10 +170,16 @@ export class RoughRadio extends HTMLElement {
     );
 
     if (this.checked) {
-      const dotPaths = generator.ellipseFill(SIZE / 2, SIZE / 2, DOT_SIZE, DOT_SIZE, {
-        roughness,
-        hachureGap: 0.9,
-      });
+      const dotPaths = generator.ellipseFill(
+        SIZE / 2,
+        SIZE / 2,
+        DOT_SIZE,
+        DOT_SIZE,
+        {
+          roughness,
+          hachureGap: 0.9,
+        },
+      );
       this.dotGroup.replaceChildren(
         ...dotPaths.map(({ d }) => {
           const path = document.createElementNS(SVG_NS, "path");
@@ -173,6 +194,9 @@ export class RoughRadio extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-radio")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-radio")
+) {
   customElements.define("rough-radio", RoughRadio);
 }

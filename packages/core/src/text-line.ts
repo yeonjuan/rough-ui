@@ -90,7 +90,10 @@ export function createLineStrokePasses(
  * continuous seed stream, so they read as one hand, not independently
  * re-rolled per line.
  */
-export function createTextLinePaths(lines: TextLineBox[], options: TextLineOptions = {}): TextLinePath[] {
+export function createTextLinePaths(
+  lines: TextLineBox[],
+  options: TextLineOptions = {},
+): TextLinePath[] {
   const roughness = options.roughness ?? TEXT_LINE_DEFAULTS.roughness;
   const passes = options.passes ?? TEXT_LINE_DEFAULTS.passes;
   const padding = options.padding ?? TEXT_LINE_DEFAULTS.padding;
@@ -102,7 +105,18 @@ export function createTextLinePaths(lines: TextLineBox[], options: TextLineOptio
   for (const line of lines) {
     const x1 = line.x - padding;
     const x2 = line.x + line.width + padding;
-    paths.push(...createLineStrokePasses(generator, random, x1, line.y, x2, line.y, roughness, passes));
+    paths.push(
+      ...createLineStrokePasses(
+        generator,
+        random,
+        x1,
+        line.y,
+        x2,
+        line.y,
+        roughness,
+        passes,
+      ),
+    );
   }
   return paths;
 }

@@ -42,7 +42,12 @@ export function attachTextDecorationOverlay(
   function update(force: boolean): void {
     const hostRect = host.getBoundingClientRect();
     if (hostRect.width === 0 || hostRect.height === 0) return;
-    if (!force && hostRect.width === lastWidth && hostRect.height === lastHeight) return;
+    if (
+      !force &&
+      hostRect.width === lastWidth &&
+      hostRect.height === lastHeight
+    )
+      return;
     lastWidth = hostRect.width;
     lastHeight = hostRect.height;
 

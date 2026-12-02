@@ -1,5 +1,8 @@
 import "@rough-ui/web-components";
-import { createRoughComponent, type RoughLineProps } from "./create-rough-component.js";
+import {
+  createRoughComponent,
+  type RoughLineProps,
+} from "./create-rough-component.js";
 
 export type RoughStrikethroughProps = RoughLineProps;
 

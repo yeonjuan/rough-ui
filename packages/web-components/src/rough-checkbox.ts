@@ -54,7 +54,12 @@ const TEMPLATE = `
  * with a click or Space, listen for `change`, read/set `.checked`.
  */
 export class RoughCheckbox extends HTMLElement {
-  static readonly observedAttributes = ["checked", "disabled", "roughness", "seed"];
+  static readonly observedAttributes = [
+    "checked",
+    "disabled",
+    "roughness",
+    "seed",
+  ];
 
   private readonly boxGroup: SVGGElement;
   private readonly checkGroup: SVGGElement;
@@ -121,10 +126,19 @@ export class RoughCheckbox extends HTMLElement {
 
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "checkbox");
+    const seed =
+      seedAttr !== null
+        ? Number(seedAttr)
+        : hashString(this.textContent ?? "checkbox");
     const generator = createRoughGenerator(seed);
 
-    const boxPaths = generator.rectangle(INSET, INSET, BOX_SIZE - INSET * 2, BOX_SIZE - INSET * 2, { roughness });
+    const boxPaths = generator.rectangle(
+      INSET,
+      INSET,
+      BOX_SIZE - INSET * 2,
+      BOX_SIZE - INSET * 2,
+      { roughness },
+    );
     this.boxGroup.replaceChildren(
       ...boxPaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -135,8 +149,20 @@ export class RoughCheckbox extends HTMLElement {
 
     if (this.checked) {
       const checkPaths = [
-        ...generator.line(BOX_SIZE * 0.25, BOX_SIZE * 0.52, BOX_SIZE * 0.42, BOX_SIZE * 0.72, { roughness }),
-        ...generator.line(BOX_SIZE * 0.42, BOX_SIZE * 0.72, BOX_SIZE * 0.78, BOX_SIZE * 0.25, { roughness }),
+        ...generator.line(
+          BOX_SIZE * 0.25,
+          BOX_SIZE * 0.52,
+          BOX_SIZE * 0.42,
+          BOX_SIZE * 0.72,
+          { roughness },
+        ),
+        ...generator.line(
+          BOX_SIZE * 0.42,
+          BOX_SIZE * 0.72,
+          BOX_SIZE * 0.78,
+          BOX_SIZE * 0.25,
+          { roughness },
+        ),
       ];
       this.checkGroup.replaceChildren(
         ...checkPaths.map(({ d }) => {
@@ -151,6 +177,9 @@ export class RoughCheckbox extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-checkbox")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-checkbox")
+) {
   customElements.define("rough-checkbox", RoughCheckbox);
 }

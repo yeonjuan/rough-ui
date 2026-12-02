@@ -185,13 +185,18 @@ const swapBox = document.getElementById("swap-box");
 document.getElementById("swap-same-length")?.addEventListener("click", () => {
   if (!swapBox) return;
   // Same character count as "Original text" (13), so the box itself won't resize.
-  swapBox.textContent = swapBox.textContent === "Original text" ? "Swapped texts" : "Original text";
+  swapBox.textContent =
+    swapBox.textContent === "Original text" ? "Swapped texts" : "Original text";
 });
 document.getElementById("swap-diff-length")?.addEventListener("click", () => {
-  if (swapBox) swapBox.textContent = "A much, much longer replacement string that changes the box's size";
+  if (swapBox)
+    swapBox.textContent =
+      "A much, much longer replacement string that changes the box's size";
 });
 
-const progCheckbox = document.getElementById("prog-checkbox") as HTMLElement & { checked: boolean };
+const progCheckbox = document.getElementById("prog-checkbox") as HTMLElement & {
+  checked: boolean;
+};
 document.getElementById("prog-toggle")?.addEventListener("click", () => {
   progCheckbox.checked = !progCheckbox.checked;
 });

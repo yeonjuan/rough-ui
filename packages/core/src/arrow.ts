@@ -1,6 +1,10 @@
 import { createSeededRandom } from "./random.js";
 import { createRoughGenerator } from "./rough.js";
-import { createLineStrokePasses, TEXT_LINE_DEFAULTS, type TextLinePath } from "./text-line.js";
+import {
+  createLineStrokePasses,
+  TEXT_LINE_DEFAULTS,
+  type TextLinePath,
+} from "./text-line.js";
 
 export type ArrowDirection = "right" | "left" | "up" | "down";
 
@@ -26,7 +30,11 @@ const ARROW_DEFAULTS = {
 const HEAD_LENGTH = 14;
 const HEAD_ANGLE = (25 * Math.PI) / 180;
 
-function shaftEndpoints(width: number, height: number, direction: ArrowDirection) {
+function shaftEndpoints(
+  width: number,
+  height: number,
+  direction: ArrowDirection,
+) {
   switch (direction) {
     case "left":
       return { x1: width, y1: height / 2, x2: 0, y2: height / 2 };
@@ -45,7 +53,11 @@ function shaftEndpoints(width: number, height: number, direction: ArrowDirection
  * the same ink-build-up passes as the other line components) plus a crisp
  * two-stroke arrowhead at its tip.
  */
-export function createArrowPaths(width: number, height: number, options: ArrowOptions = {}): ArrowPath[] {
+export function createArrowPaths(
+  width: number,
+  height: number,
+  options: ArrowOptions = {},
+): ArrowPath[] {
   const roughness = options.roughness ?? ARROW_DEFAULTS.roughness;
   const passes = options.passes ?? ARROW_DEFAULTS.passes;
   const direction = options.direction ?? ARROW_DEFAULTS.direction;
@@ -54,13 +66,36 @@ export function createArrowPaths(width: number, height: number, options: ArrowOp
   const generator = createRoughGenerator(seed);
 
   const { x1, y1, x2, y2 } = shaftEndpoints(width, height, direction);
-  const paths = createLineStrokePasses(generator, random, x1, y1, x2, y2, roughness, passes);
+  const paths = createLineStrokePasses(
+    generator,
+    random,
+    x1,
+    y1,
+    x2,
+    y2,
+    roughness,
+    passes,
+  );
 
   const shaftAngle = Math.atan2(y2 - y1, x2 - x1);
-  for (const headAngle of [shaftAngle + Math.PI - HEAD_ANGLE, shaftAngle + Math.PI + HEAD_ANGLE]) {
+  for (const headAngle of [
+    shaftAngle + Math.PI - HEAD_ANGLE,
+    shaftAngle + Math.PI + HEAD_ANGLE,
+  ]) {
     const hx = x2 + HEAD_LENGTH * Math.cos(headAngle);
     const hy = y2 + HEAD_LENGTH * Math.sin(headAngle);
-    paths.push(...createLineStrokePasses(generator, random, x2, y2, hx, hy, roughness, 1));
+    paths.push(
+      ...createLineStrokePasses(
+        generator,
+        random,
+        x2,
+        y2,
+        hx,
+        hy,
+        roughness,
+        1,
+      ),
+    );
   }
 
   return paths;

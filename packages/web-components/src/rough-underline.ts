@@ -100,11 +100,14 @@ export class RoughUnderline extends HTMLElement {
       seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
 
     const lines = getLineRects(this);
-    const paths = createUnderlinePaths(lines.length > 0 ? lines : [{ x: 0, y: 0, width, height }], {
-      roughness,
-      passes,
-      seed,
-    });
+    const paths = createUnderlinePaths(
+      lines.length > 0 ? lines : [{ x: 0, y: 0, width, height }],
+      {
+        roughness,
+        passes,
+        seed,
+      },
+    );
     this.turbulence.setAttribute("seed", String(Math.abs(seed) % 300));
 
     this.group.replaceChildren(

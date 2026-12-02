@@ -63,5 +63,9 @@ export function RoughRadio({
     return () => el.removeEventListener("change", handleChange);
   }, [onChange]);
 
-  return createElement("rough-radio", { ref, class: className, style } as Record<string, unknown>, children);
+  return createElement(
+    "rough-radio",
+    { ref, class: className, style } as Record<string, unknown>,
+    children,
+  );
 }

@@ -1,10 +1,15 @@
-import { createRoughGenerator, hashString, type RoughGenerator } from "@rough-ui/core";
+import {
+  createRoughGenerator,
+  hashString,
+  type RoughGenerator,
+} from "@rough-ui/core";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 type VerticalPart = "top" | "bottom";
 type HorizontalPart = "left" | "right";
-type Placement = VerticalPart | HorizontalPart | `${VerticalPart}-${HorizontalPart}`;
+type Placement =
+  VerticalPart | HorizontalPart | `${VerticalPart}-${HorizontalPart}`;
 const VERTICALS: VerticalPart[] = ["top", "bottom"];
 const HORIZONTALS: HorizontalPart[] = ["left", "right"];
 
@@ -92,7 +97,13 @@ interface ConnectorAnchors {
  * enough viewport room.
  */
 export class RoughCallout extends HTMLElement {
-  static readonly observedAttributes = ["text", "placement", "type", "roughness", "seed"];
+  static readonly observedAttributes = [
+    "text",
+    "placement",
+    "type",
+    "roughness",
+    "seed",
+  ];
 
   private readonly bubble: HTMLDivElement;
   private readonly boxGroup: SVGGElement;
@@ -126,7 +137,10 @@ export class RoughCallout extends HTMLElement {
     this.updatePosition();
     this.bubble.classList.add("mounted");
     window.addEventListener("resize", this.requestUpdate);
-    window.addEventListener("scroll", this.requestUpdate, { passive: true, capture: true });
+    window.addEventListener("scroll", this.requestUpdate, {
+      passive: true,
+      capture: true,
+    });
   }
 
   disconnectedCallback(): void {
@@ -135,7 +149,8 @@ export class RoughCallout extends HTMLElement {
   }
 
   attributeChangedCallback(name: string): void {
-    if (name === "text") this.textEl.textContent = this.getAttribute("text") ?? "";
+    if (name === "text")
+      this.textEl.textContent = this.getAttribute("text") ?? "";
     this.updatePosition();
   }
 
@@ -152,15 +167,19 @@ export class RoughCallout extends HTMLElement {
       const spaceAbove = hostRect.top;
       const spaceBelow = vh - hostRect.bottom;
       const needed = bubbleHeight + GAP;
-      if (v === "top" && spaceAbove < needed && spaceBelow > spaceAbove) v = "bottom";
-      else if (v === "bottom" && spaceBelow < needed && spaceAbove > spaceBelow) v = "top";
+      if (v === "top" && spaceAbove < needed && spaceBelow > spaceAbove)
+        v = "bottom";
+      else if (v === "bottom" && spaceBelow < needed && spaceAbove > spaceBelow)
+        v = "top";
     }
     if (h) {
       const spaceLeft = hostRect.left;
       const spaceRight = vw - hostRect.right;
       const needed = bubbleWidth + GAP;
-      if (h === "left" && spaceLeft < needed && spaceRight > spaceLeft) h = "right";
-      else if (h === "right" && spaceRight < needed && spaceLeft > spaceRight) h = "left";
+      if (h === "left" && spaceLeft < needed && spaceRight > spaceLeft)
+        h = "right";
+      else if (h === "right" && spaceRight < needed && spaceLeft > spaceRight)
+        h = "left";
     }
 
     let left: number;
@@ -168,25 +187,49 @@ export class RoughCallout extends HTMLElement {
     let anchors: ConnectorAnchors;
 
     if (v && h) {
-      top = v === "top" ? -bubbleHeight - DIAG_OFFSET : hostRect.height + DIAG_OFFSET;
-      left = h === "left" ? -bubbleWidth - DIAG_OFFSET : hostRect.width + DIAG_OFFSET;
+      top =
+        v === "top"
+          ? -bubbleHeight - DIAG_OFFSET
+          : hostRect.height + DIAG_OFFSET;
+      left =
+        h === "left"
+          ? -bubbleWidth - DIAG_OFFSET
+          : hostRect.width + DIAG_OFFSET;
       anchors = diagonalAnchors(bubbleWidth, bubbleHeight, v, h);
     } else if (v) {
       top = v === "top" ? -bubbleHeight - GAP : hostRect.height + GAP;
-      const desiredPageLeft = hostRect.left + hostRect.width / 2 - bubbleWidth / 2;
-      const clampedPageLeft = clamp(desiredPageLeft, VIEWPORT_MARGIN, vw - bubbleWidth - VIEWPORT_MARGIN);
+      const desiredPageLeft =
+        hostRect.left + hostRect.width / 2 - bubbleWidth / 2;
+      const clampedPageLeft = clamp(
+        desiredPageLeft,
+        VIEWPORT_MARGIN,
+        vw - bubbleWidth - VIEWPORT_MARGIN,
+      );
       left = clampedPageLeft - hostRect.left;
       const hostCenterX = hostRect.left + hostRect.width / 2;
-      const tailMain = clamp(hostCenterX - clampedPageLeft, CONNECTOR_MARGIN, bubbleWidth - CONNECTOR_MARGIN);
+      const tailMain = clamp(
+        hostCenterX - clampedPageLeft,
+        CONNECTOR_MARGIN,
+        bubbleWidth - CONNECTOR_MARGIN,
+      );
       anchors = straightAnchors(bubbleWidth, bubbleHeight, v, tailMain);
     } else {
       const side = h ?? "left";
       left = side === "left" ? -bubbleWidth - GAP : hostRect.width + GAP;
-      const desiredPageTop = hostRect.top + hostRect.height / 2 - bubbleHeight / 2;
-      const clampedPageTop = clamp(desiredPageTop, VIEWPORT_MARGIN, vh - bubbleHeight - VIEWPORT_MARGIN);
+      const desiredPageTop =
+        hostRect.top + hostRect.height / 2 - bubbleHeight / 2;
+      const clampedPageTop = clamp(
+        desiredPageTop,
+        VIEWPORT_MARGIN,
+        vh - bubbleHeight - VIEWPORT_MARGIN,
+      );
       top = clampedPageTop - hostRect.top;
       const hostCenterY = hostRect.top + hostRect.height / 2;
-      const tailMain = clamp(hostCenterY - clampedPageTop, CONNECTOR_MARGIN, bubbleHeight - CONNECTOR_MARGIN);
+      const tailMain = clamp(
+        hostCenterY - clampedPageTop,
+        CONNECTOR_MARGIN,
+        bubbleHeight - CONNECTOR_MARGIN,
+      );
       anchors = straightAnchors(bubbleWidth, bubbleHeight, side, tailMain);
     }
 
@@ -199,14 +242,27 @@ export class RoughCallout extends HTMLElement {
   private draw(width: number, height: number, anchors: ConnectorAnchors): void {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const typeAttr = this.getAttribute("type");
-    const type: ConnectorType = CONNECTOR_TYPES.includes(typeAttr as ConnectorType) ? (typeAttr as ConnectorType) : "line";
+    const type: ConnectorType = CONNECTOR_TYPES.includes(
+      typeAttr as ConnectorType,
+    )
+      ? (typeAttr as ConnectorType)
+      : "line";
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.getAttribute("text") ?? "callout");
+    const seed =
+      seedAttr !== null
+        ? Number(seedAttr)
+        : hashString(this.getAttribute("text") ?? "callout");
     const generator = createRoughGenerator(seed);
 
-    const boxPaths = generator.rectangle(BOX_INSET, BOX_INSET, width - BOX_INSET * 2, height - BOX_INSET * 2, {
-      roughness,
-    });
+    const boxPaths = generator.rectangle(
+      BOX_INSET,
+      BOX_INSET,
+      width - BOX_INSET * 2,
+      height - BOX_INSET * 2,
+      {
+        roughness,
+      },
+    );
     this.boxGroup.replaceChildren(
       ...boxPaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -231,12 +287,22 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 /** Splits `placement` into its vertical/horizontal components (a straight placement has only one). */
-function parsePlacement(value: string | null): { v?: VerticalPart; h?: HorizontalPart } {
+function parsePlacement(value: string | null): {
+  v?: VerticalPart;
+  h?: HorizontalPart;
+} {
   if (value) {
-    if ((VERTICALS as string[]).includes(value)) return { v: value as VerticalPart };
-    if ((HORIZONTALS as string[]).includes(value)) return { h: value as HorizontalPart };
+    if ((VERTICALS as string[]).includes(value))
+      return { v: value as VerticalPart };
+    if ((HORIZONTALS as string[]).includes(value))
+      return { h: value as HorizontalPart };
     const [v, h] = value.split("-");
-    if (v && h && (VERTICALS as string[]).includes(v) && (HORIZONTALS as string[]).includes(h)) {
+    if (
+      v &&
+      h &&
+      (VERTICALS as string[]).includes(v) &&
+      (HORIZONTALS as string[]).includes(h)
+    ) {
       return { v: v as VerticalPart, h: h as HorizontalPart };
     }
   }
@@ -244,7 +310,12 @@ function parsePlacement(value: string | null): { v?: VerticalPart; h?: Horizonta
 }
 
 /** Anchors for a straight (non-diagonal) side: the connector slides along the box's near edge. */
-function straightAnchors(width: number, height: number, side: Placement, tailMain: number): ConnectorAnchors {
+function straightAnchors(
+  width: number,
+  height: number,
+  side: Placement,
+  tailMain: number,
+): ConnectorAnchors {
   switch (side) {
     case "top":
       return {
@@ -274,7 +345,12 @@ function straightAnchors(width: number, height: number, side: Placement, tailMai
 }
 
 /** Anchors for a diagonal side: the connector runs corner-to-corner. */
-function diagonalAnchors(width: number, height: number, v: VerticalPart, h: HorizontalPart): ConnectorAnchors {
+function diagonalAnchors(
+  width: number,
+  height: number,
+  v: VerticalPart,
+  h: HorizontalPart,
+): ConnectorAnchors {
   const x = h === "left" ? width - BOX_INSET : BOX_INSET;
   const y = v === "top" ? height - BOX_INSET : BOX_INSET;
   const tx = h === "left" ? width + DIAG_OFFSET : -DIAG_OFFSET;
@@ -293,7 +369,13 @@ function drawConnector(
   { boxEdge, targetEdge, outwardAngle }: ConnectorAnchors,
   roughness: number,
 ): { d: string }[] {
-  const shaft = generator.line(boxEdge[0], boxEdge[1], targetEdge[0], targetEdge[1], { roughness });
+  const shaft = generator.line(
+    boxEdge[0],
+    boxEdge[1],
+    targetEdge[0],
+    targetEdge[1],
+    { roughness },
+  );
   if (type !== "arrow" && type !== "arrow-reverse") return shaft;
 
   // `arrow` points at the target, so its tip sits at targetEdge (which
@@ -314,7 +396,10 @@ function drawConnector(
   const tip: [number, number] = [tipX, tipY];
 
   const paths = [...shaft];
-  for (const headAngle of [headBaseAngle - HEAD_ANGLE, headBaseAngle + HEAD_ANGLE]) {
+  for (const headAngle of [
+    headBaseAngle - HEAD_ANGLE,
+    headBaseAngle + HEAD_ANGLE,
+  ]) {
     const hx = tip[0] + HEAD_LENGTH * Math.cos(headAngle);
     const hy = tip[1] + HEAD_LENGTH * Math.sin(headAngle);
     paths.push(...generator.line(tip[0], tip[1], hx, hy, { roughness }));
@@ -322,6 +407,9 @@ function drawConnector(
   return paths;
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-callout")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-callout")
+) {
   customElements.define("rough-callout", RoughCallout);
 }

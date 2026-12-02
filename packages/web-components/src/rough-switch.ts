@@ -87,7 +87,12 @@ const TEMPLATE = `
  * only redrawn when `roughness`/`seed` actually change.
  */
 export class RoughSwitch extends HTMLElement {
-  static readonly observedAttributes = ["checked", "disabled", "roughness", "seed"];
+  static readonly observedAttributes = [
+    "checked",
+    "disabled",
+    "roughness",
+    "seed",
+  ];
 
   private readonly trackGroup: SVGGElement;
   private readonly knobOutlineGroup: SVGGElement;
@@ -98,7 +103,9 @@ export class RoughSwitch extends HTMLElement {
     const shadow = this.attachShadow({ mode: "open" });
     shadow.innerHTML = TEMPLATE;
     this.trackGroup = shadow.querySelector("g.track") as SVGGElement;
-    this.knobOutlineGroup = shadow.querySelector("g.knob-outline") as SVGGElement;
+    this.knobOutlineGroup = shadow.querySelector(
+      "g.knob-outline",
+    ) as SVGGElement;
     this.knobDotGroup = shadow.querySelector("g.knob-dot") as SVGGElement;
     this.addEventListener("click", this.handleClick);
     this.addEventListener("keydown", this.handleKeydown);
@@ -156,12 +163,21 @@ export class RoughSwitch extends HTMLElement {
 
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "switch");
+    const seed =
+      seedAttr !== null
+        ? Number(seedAttr)
+        : hashString(this.textContent ?? "switch");
     const generator = createRoughGenerator(seed);
 
-    const trackPaths = generator.rectangle(INSET, INSET, TRACK_WIDTH - INSET * 2, TRACK_HEIGHT - INSET * 2, {
-      roughness,
-    });
+    const trackPaths = generator.rectangle(
+      INSET,
+      INSET,
+      TRACK_WIDTH - INSET * 2,
+      TRACK_HEIGHT - INSET * 2,
+      {
+        roughness,
+      },
+    );
     this.trackGroup.replaceChildren(
       ...trackPaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -204,6 +220,9 @@ export class RoughSwitch extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-switch")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-switch")
+) {
   customElements.define("rough-switch", RoughSwitch);
 }

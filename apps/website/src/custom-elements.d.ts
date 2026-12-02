@@ -58,7 +58,11 @@ type RoughCalloutAttrs = {
   seed?: string | number;
 };
 
-type RoughElement<T> = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & T;
+type RoughElement<T> = DetailedHTMLProps<
+  HTMLAttributes<HTMLElement>,
+  HTMLElement
+> &
+  T;
 
 declare global {
   namespace JSX {

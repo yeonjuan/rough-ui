@@ -1,5 +1,8 @@
 import "@rough-ui/web-components";
-import { createRoughComponent, type RoughShapeProps } from "./create-rough-component.js";
+import {
+  createRoughComponent,
+  type RoughShapeProps,
+} from "./create-rough-component.js";
 
 export interface RoughProgressProps extends Omit<RoughShapeProps, "children"> {
   /** Progress, 0-100. */

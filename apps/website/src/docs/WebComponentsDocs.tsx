@@ -38,7 +38,14 @@ function ProgressDemo() {
         value={value}
         onChange={(event) => setValue(Number(event.target.value))}
       />
-      <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          flexWrap: "wrap",
+        }}
+      >
         <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <code>{"<progress>"}</code>
           <progress value={value} max={100} />
@@ -57,18 +64,27 @@ export function WebComponentsDocs() {
   return (
     <DocsLayout>
       <DocSection id="getting-started" title="Getting Started">
-        <p>Framework-agnostic custom elements, built on rough.js, with no runtime dependency beyond it.</p>
+        <p>
+          Framework-agnostic custom elements, built on rough.js, with no runtime
+          dependency beyond it.
+        </p>
         <CodeBlock code={"npm install @rough-ui/web-components"} />
-        <p>Import once (e.g. at your app's entry point) to register every element:</p>
+        <p>
+          Import once (e.g. at your app's entry point) to register every
+          element:
+        </p>
         <CodeBlock code={'import "@rough-ui/web-components";'} />
         <p>
-          Then use the tags directly in HTML. Each element draws its sketchy decoration around its slotted content and
-          redraws itself when it resizes.
+          Then use the tags directly in HTML. Each element draws its sketchy
+          decoration around its slotted content and redraws itself when it
+          resizes.
         </p>
       </DocSection>
 
       <DocSection id="rough-strikethrough" title="<rough-strikethrough>">
-        <p>Draws a hand-drawn strikethrough line through its slotted content.</p>
+        <p>
+          Draws a hand-drawn strikethrough line through its slotted content.
+        </p>
         <CodeBlock
           code={`<rough-strikethrough>Done</rough-strikethrough>
 <rough-strikethrough roughness="3" passes="4">Wobbly, built up</rough-strikethrough>
@@ -85,7 +101,10 @@ export function WebComponentsDocs() {
       </DocSection>
 
       <DocSection id="rough-crossed-out" title="<rough-crossed-out>">
-        <p>Draws a hand-drawn "X" over its slotted content, like scribbling it out.</p>
+        <p>
+          Draws a hand-drawn "X" over its slotted content, like scribbling it
+          out.
+        </p>
         <CodeBlock
           code={`<rough-crossed-out>Done</rough-crossed-out>
 <rough-crossed-out roughness="3" passes="4">Wobbly, built up</rough-crossed-out>
@@ -102,7 +121,10 @@ export function WebComponentsDocs() {
       </DocSection>
 
       <DocSection id="rough-underline" title="<rough-underline>">
-        <p>Draws a hand-drawn underline below its slotted content (the host reserves space below the text for it).</p>
+        <p>
+          Draws a hand-drawn underline below its slotted content (the host
+          reserves space below the text for it).
+        </p>
         <CodeBlock
           code={`<rough-underline>Basic underline</rough-underline>
 <rough-underline roughness="3">More wobble</rough-underline>
@@ -133,8 +155,9 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-circle" title="<rough-circle>">
         <p>
-          Draws a hand-drawn oval around its slotted content, like circling a word to call it out. The oval
-          overshoots the content box so corners stay inside it.
+          Draws a hand-drawn oval around its slotted content, like circling a
+          word to call it out. The oval overshoots the content box so corners
+          stay inside it.
         </p>
         <CodeBlock
           code={`<rough-circle>Basic circle</rough-circle>
@@ -150,7 +173,10 @@ export function WebComponentsDocs() {
       </DocSection>
 
       <DocSection id="rough-highlight" title="<rough-highlight>">
-        <p>Draws a hand-drawn highlighter-style scribble behind its slotted content.</p>
+        <p>
+          Draws a hand-drawn highlighter-style scribble behind its slotted
+          content.
+        </p>
         <CodeBlock
           code={`<rough-highlight>Basic highlight</rough-highlight>
 <rough-highlight roughness="4">roughness=4</rough-highlight>
@@ -166,8 +192,10 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-arrow" title="<rough-arrow>">
         <p>
-          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other elements it has no slotted content —
-          size it with CSS <code>width</code>/<code>height</code> and point it with <code>direction</code>.
+          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other
+          elements it has no slotted content — size it with CSS{" "}
+          <code>width</code>/<code>height</code> and point it with{" "}
+          <code>direction</code>.
         </p>
         <CodeBlock
           code={`<rough-arrow direction="right"></rough-arrow>
@@ -186,8 +214,9 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-progress" title="<rough-progress>">
         <p>
-          Draws a hand-drawn progress bar: a rough rectangle track with a hachure-filled bar inside it. Has no
-          slotted content — size it with CSS <code>width</code>/<code>height</code>.
+          Draws a hand-drawn progress bar: a rough rectangle track with a
+          hachure-filled bar inside it. Has no slotted content — size it with
+          CSS <code>width</code>/<code>height</code>.
         </p>
         <CodeBlock
           code={`<rough-progress value="30"></rough-progress>
@@ -208,8 +237,9 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-checkbox" title="<rough-checkbox>">
         <p>
-          A hand-drawn checkbox — a rough box that gets a scribbled checkmark when checked. Behaves like a real
-          checkbox: click or press Space to toggle, listen for <code>change</code>.
+          A hand-drawn checkbox — a rough box that gets a scribbled checkmark
+          when checked. Behaves like a real checkbox: click or press Space to
+          toggle, listen for <code>change</code>.
         </p>
         <CodeBlock
           code={`<rough-checkbox>Subscribe</rough-checkbox>
@@ -228,8 +258,9 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-radio" title="<rough-radio>">
         <p>
-          A hand-drawn radio button — a rough circle that gets a scribbled dot when selected. Radios sharing a{" "}
-          <code>name</code> form a group; selecting one deselects the others.
+          A hand-drawn radio button — a rough circle that gets a scribbled dot
+          when selected. Radios sharing a <code>name</code> form a group;
+          selecting one deselects the others.
         </p>
         <CodeBlock
           code={`<rough-radio name="size" checked>Small</rough-radio>
@@ -250,9 +281,11 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-tooltip" title="<rough-tooltip>">
         <p>
-          Wraps a trigger (its slotted content) and shows a hand-drawn speech-bubble tooltip near it on hover or
-          focus. <code>placement</code> is the preferred side — it flips to the opposite side when there isn't
-          enough room, and the tail stays pointed at the trigger even if the bubble has to shift to stay on screen.
+          Wraps a trigger (its slotted content) and shows a hand-drawn
+          speech-bubble tooltip near it on hover or focus.{" "}
+          <code>placement</code> is the preferred side — it flips to the
+          opposite side when there isn't enough room, and the tail stays pointed
+          at the trigger even if the bubble has to shift to stay on screen.
           Press Escape to dismiss.
         </p>
         <CodeBlock
@@ -282,8 +315,9 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-switch" title="<rough-switch>">
         <p>
-          A hand-drawn toggle switch — a rough track with a knob that slides to the other side when toggled. Behaves
-          like a real switch: click or press Space to toggle, listen for <code>change</code>.
+          A hand-drawn toggle switch — a rough track with a knob that slides to
+          the other side when toggled. Behaves like a real switch: click or
+          press Space to toggle, listen for <code>change</code>.
         </p>
         <CodeBlock
           code={`<rough-switch>Notifications</rough-switch>
@@ -302,12 +336,16 @@ export function WebComponentsDocs() {
 
       <DocSection id="rough-callout" title="<rough-callout>">
         <p>
-          Wraps a target (its slotted content) and shows an always-visible hand-drawn note beside it, connected by a{" "}
-          <code>type</code>-styled connector — a plain <code>line</code>, an <code>arrow</code> pointing at the
-          target, or <code>arrow-reverse</code> pointing back at the note. <code>placement</code> also accepts
-          diagonals (<code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>,{" "}
-          <code>bottom-right</code>). Unlike <code>&lt;rough-tooltip&gt;</code>, it doesn't wait for hover/focus —
-          it's always shown, flipping (per axis, for diagonals) if there isn't enough room.
+          Wraps a target (its slotted content) and shows an always-visible
+          hand-drawn note beside it, connected by a <code>type</code>-styled
+          connector — a plain <code>line</code>, an <code>arrow</code> pointing
+          at the target, or <code>arrow-reverse</code> pointing back at the
+          note. <code>placement</code> also accepts diagonals (
+          <code>top-left</code>, <code>top-right</code>,{" "}
+          <code>bottom-left</code>, <code>bottom-right</code>). Unlike{" "}
+          <code>&lt;rough-tooltip&gt;</code>, it doesn't wait for hover/focus —
+          it's always shown, flipping (per axis, for diagonals) if there isn't
+          enough room.
         </p>
         <CodeBlock
           code={`<rough-callout text="Plain line" type="line" placement="top">Target</rough-callout>
@@ -317,18 +355,36 @@ export function WebComponentsDocs() {
         />
         <Preview>
           <div
-            style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 56, padding: "56px 40px 16px" }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 56,
+              padding: "56px 40px 16px",
+            }}
           >
             <rough-callout text="Plain line" type="line" placement="top">
               <button>Line</button>
             </rough-callout>
-            <rough-callout text="Points with an arrow" type="arrow" placement="top">
+            <rough-callout
+              text="Points with an arrow"
+              type="arrow"
+              placement="top"
+            >
               <button>Arrow</button>
             </rough-callout>
-            <rough-callout text="Reversed arrow" type="arrow-reverse" placement="top">
+            <rough-callout
+              text="Reversed arrow"
+              type="arrow-reverse"
+              placement="top"
+            >
               <button>Reversed</button>
             </rough-callout>
-            <rough-callout text="Diagonal placement" type="arrow" placement="top-right">
+            <rough-callout
+              text="Diagonal placement"
+              type="arrow"
+              placement="top-right"
+            >
               <button>Diagonal</button>
             </rough-callout>
           </div>

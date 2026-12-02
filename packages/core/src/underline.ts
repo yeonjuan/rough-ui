@@ -18,9 +18,16 @@ const BOTTOM_INSET = 4;
  * height below the last line's baseline (e.g. via padding-bottom) so that
  * stroke doesn't overlap the slotted content.
  */
-export function createUnderlinePaths(lines: TextLineRect[], options: UnderlineOptions = {}): UnderlinePath[] {
+export function createUnderlinePaths(
+  lines: TextLineRect[],
+  options: UnderlineOptions = {},
+): UnderlinePath[] {
   return createTextLinePaths(
-    lines.map((line) => ({ x: line.x, width: line.width, y: Math.max(line.y + line.height - BOTTOM_INSET, 0) })),
+    lines.map((line) => ({
+      x: line.x,
+      width: line.width,
+      y: Math.max(line.y + line.height - BOTTOM_INSET, 0),
+    })),
     options,
   );
 }

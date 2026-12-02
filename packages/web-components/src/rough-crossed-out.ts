@@ -64,7 +64,9 @@ export class RoughCrossedOut extends HTMLElement {
     shadow.innerHTML = TEMPLATE;
     this.svg = shadow.querySelector("svg") as SVGSVGElement;
     this.group = shadow.querySelector("g") as SVGGElement;
-    this.turbulence = shadow.querySelector("feTurbulence") as SVGFETurbulenceElement;
+    this.turbulence = shadow.querySelector(
+      "feTurbulence",
+    ) as SVGFETurbulenceElement;
   }
 
   connectedCallback(): void {
@@ -90,9 +92,14 @@ export class RoughCrossedOut extends HTMLElement {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const passes = Number(this.getAttribute("passes") ?? 2);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
+    const seed =
+      seedAttr !== null ? Number(seedAttr) : hashString(this.textContent ?? "");
 
-    const paths = createCrossedOutPaths(width, height, { roughness, passes, seed });
+    const paths = createCrossedOutPaths(width, height, {
+      roughness,
+      passes,
+      seed,
+    });
     this.turbulence.setAttribute("seed", String(Math.abs(seed) % 300));
 
     this.group.replaceChildren(
@@ -107,6 +114,9 @@ export class RoughCrossedOut extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-crossed-out")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-crossed-out")
+) {
   customElements.define("rough-crossed-out", RoughCrossedOut);
 }

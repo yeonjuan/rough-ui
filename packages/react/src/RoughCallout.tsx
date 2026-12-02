@@ -1,5 +1,8 @@
 import "@rough-ui/web-components";
-import { createRoughComponent, type RoughShapeProps } from "./create-rough-component.js";
+import {
+  createRoughComponent,
+  type RoughShapeProps,
+} from "./create-rough-component.js";
 
 export type CalloutPlacement =
   | "top"
@@ -27,5 +30,11 @@ export interface RoughCalloutProps extends RoughShapeProps {
  */
 export const RoughCallout = createRoughComponent<RoughCalloutProps>(
   "rough-callout",
-  ({ text, placement, type, roughness, seed }) => ({ text, placement, type, roughness, seed }),
+  ({ text, placement, type, roughness, seed }) => ({
+    text,
+    placement,
+    type,
+    roughness,
+    seed,
+  }),
 );

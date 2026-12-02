@@ -1,4 +1,8 @@
-import { createArrowPaths, hashString, type ArrowDirection } from "@rough-ui/core";
+import {
+  createArrowPaths,
+  hashString,
+  type ArrowDirection,
+} from "@rough-ui/core";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DIRECTIONS: ArrowDirection[] = ["right", "left", "up", "down"];
@@ -41,7 +45,12 @@ const TEMPLATE = `
  * — size it with CSS `width`/`height` and point it with `direction`.
  */
 export class RoughArrow extends HTMLElement {
-  static readonly observedAttributes = ["direction", "roughness", "passes", "seed"];
+  static readonly observedAttributes = [
+    "direction",
+    "roughness",
+    "passes",
+    "seed",
+  ];
 
   private readonly svg: SVGSVGElement;
   private readonly group: SVGGElement;
@@ -74,7 +83,8 @@ export class RoughArrow extends HTMLElement {
   private render(force = false): void {
     const { width, height } = this.getBoundingClientRect();
     if (width === 0 || height === 0) return;
-    if (!force && width === this.lastWidth && height === this.lastHeight) return;
+    if (!force && width === this.lastWidth && height === this.lastHeight)
+      return;
     this.lastWidth = width;
     this.lastHeight = height;
 
@@ -84,12 +94,19 @@ export class RoughArrow extends HTMLElement {
     const passes = Number(this.getAttribute("passes") ?? 2);
     const directionAttr = this.getAttribute("direction") ?? "right";
     const direction = (
-      DIRECTIONS.includes(directionAttr as ArrowDirection) ? directionAttr : "right"
+      DIRECTIONS.includes(directionAttr as ArrowDirection)
+        ? directionAttr
+        : "right"
     ) as ArrowDirection;
     const seedAttr = this.getAttribute("seed");
     const seed = seedAttr !== null ? Number(seedAttr) : hashString(direction);
 
-    const paths = createArrowPaths(width, height, { roughness, passes, direction, seed });
+    const paths = createArrowPaths(width, height, {
+      roughness,
+      passes,
+      direction,
+      seed,
+    });
 
     this.group.replaceChildren(
       ...paths.map(({ d, widthScale, opacity }) => {
@@ -105,6 +122,9 @@ export class RoughArrow extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-arrow")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-arrow")
+) {
   customElements.define("rough-arrow", RoughArrow);
 }

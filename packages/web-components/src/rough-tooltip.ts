@@ -72,7 +72,12 @@ const TEMPLATE = `
  * the bubble has to shift to stay on screen.
  */
 export class RoughTooltip extends HTMLElement {
-  static readonly observedAttributes = ["text", "placement", "roughness", "seed"];
+  static readonly observedAttributes = [
+    "text",
+    "placement",
+    "roughness",
+    "seed",
+  ];
 
   private readonly bubble: HTMLDivElement;
   private readonly svg: SVGSVGElement;
@@ -103,7 +108,8 @@ export class RoughTooltip extends HTMLElement {
   }
 
   attributeChangedCallback(name: string): void {
-    if (name === "text") this.textEl.textContent = this.getAttribute("text") ?? "";
+    if (name === "text")
+      this.textEl.textContent = this.getAttribute("text") ?? "";
     if (this.open) this.updatePosition();
   }
 
@@ -132,21 +138,35 @@ export class RoughTooltip extends HTMLElement {
     const vh = window.innerHeight;
 
     const preferredAttr = this.getAttribute("placement");
-    const preferred: Placement = PLACEMENTS.includes(preferredAttr as Placement) ? (preferredAttr as Placement) : "top";
+    const preferred: Placement = PLACEMENTS.includes(preferredAttr as Placement)
+      ? (preferredAttr as Placement)
+      : "top";
     let side = preferred;
 
     if (preferred === "top" || preferred === "bottom") {
       const spaceAbove = hostRect.top;
       const spaceBelow = vh - hostRect.bottom;
       const needed = bubbleHeight + GAP;
-      if (preferred === "top" && spaceAbove < needed && spaceBelow > spaceAbove) side = "bottom";
-      else if (preferred === "bottom" && spaceBelow < needed && spaceAbove > spaceBelow) side = "top";
+      if (preferred === "top" && spaceAbove < needed && spaceBelow > spaceAbove)
+        side = "bottom";
+      else if (
+        preferred === "bottom" &&
+        spaceBelow < needed &&
+        spaceAbove > spaceBelow
+      )
+        side = "top";
     } else {
       const spaceLeft = hostRect.left;
       const spaceRight = vw - hostRect.right;
       const needed = bubbleWidth + GAP;
-      if (preferred === "left" && spaceLeft < needed && spaceRight > spaceLeft) side = "right";
-      else if (preferred === "right" && spaceRight < needed && spaceLeft > spaceRight) side = "left";
+      if (preferred === "left" && spaceLeft < needed && spaceRight > spaceLeft)
+        side = "right";
+      else if (
+        preferred === "right" &&
+        spaceRight < needed &&
+        spaceLeft > spaceRight
+      )
+        side = "left";
     }
 
     let left: number;
@@ -155,18 +175,36 @@ export class RoughTooltip extends HTMLElement {
 
     if (side === "top" || side === "bottom") {
       top = side === "top" ? -bubbleHeight - GAP : hostRect.height + GAP;
-      const desiredPageLeft = hostRect.left + hostRect.width / 2 - bubbleWidth / 2;
-      const clampedPageLeft = clamp(desiredPageLeft, VIEWPORT_MARGIN, vw - bubbleWidth - VIEWPORT_MARGIN);
+      const desiredPageLeft =
+        hostRect.left + hostRect.width / 2 - bubbleWidth / 2;
+      const clampedPageLeft = clamp(
+        desiredPageLeft,
+        VIEWPORT_MARGIN,
+        vw - bubbleWidth - VIEWPORT_MARGIN,
+      );
       left = clampedPageLeft - hostRect.left;
       const hostCenterX = hostRect.left + hostRect.width / 2;
-      tailMain = clamp(hostCenterX - clampedPageLeft, TAIL_WIDTH, bubbleWidth - TAIL_WIDTH);
+      tailMain = clamp(
+        hostCenterX - clampedPageLeft,
+        TAIL_WIDTH,
+        bubbleWidth - TAIL_WIDTH,
+      );
     } else {
       left = side === "left" ? -bubbleWidth - GAP : hostRect.width + GAP;
-      const desiredPageTop = hostRect.top + hostRect.height / 2 - bubbleHeight / 2;
-      const clampedPageTop = clamp(desiredPageTop, VIEWPORT_MARGIN, vh - bubbleHeight - VIEWPORT_MARGIN);
+      const desiredPageTop =
+        hostRect.top + hostRect.height / 2 - bubbleHeight / 2;
+      const clampedPageTop = clamp(
+        desiredPageTop,
+        VIEWPORT_MARGIN,
+        vh - bubbleHeight - VIEWPORT_MARGIN,
+      );
       top = clampedPageTop - hostRect.top;
       const hostCenterY = hostRect.top + hostRect.height / 2;
-      tailMain = clamp(hostCenterY - clampedPageTop, TAIL_WIDTH, bubbleHeight - TAIL_WIDTH);
+      tailMain = clamp(
+        hostCenterY - clampedPageTop,
+        TAIL_WIDTH,
+        bubbleHeight - TAIL_WIDTH,
+      );
     }
 
     this.bubble.style.left = `${left}px`;
@@ -175,13 +213,24 @@ export class RoughTooltip extends HTMLElement {
     this.draw(bubbleWidth, bubbleHeight, side, tailMain);
   }
 
-  private draw(width: number, height: number, side: Placement, tailMain: number): void {
+  private draw(
+    width: number,
+    height: number,
+    side: Placement,
+    tailMain: number,
+  ): void {
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
     const seedAttr = this.getAttribute("seed");
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString(this.getAttribute("text") ?? "tooltip");
+    const seed =
+      seedAttr !== null
+        ? Number(seedAttr)
+        : hashString(this.getAttribute("text") ?? "tooltip");
     const generator = createRoughGenerator(seed);
 
-    const outlinePaths = generator.polygon(outlinePoints(width, height, side, tailMain), { roughness });
+    const outlinePaths = generator.polygon(
+      outlinePoints(width, height, side, tailMain),
+      { roughness },
+    );
     this.outlineGroup.replaceChildren(
       ...outlinePaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -202,7 +251,12 @@ function clamp(value: number, min: number, max: number): number {
  * drawn as a single rough.js polygon so the box and tail read as one shape
  * instead of two overlapping outlines.
  */
-function outlinePoints(width: number, height: number, side: Placement, tailMain: number): [number, number][] {
+function outlinePoints(
+  width: number,
+  height: number,
+  side: Placement,
+  tailMain: number,
+): [number, number][] {
   const left = BOX_INSET;
   const right = width - BOX_INSET;
   const top = BOX_INSET;
@@ -257,6 +311,9 @@ function outlinePoints(width: number, height: number, side: Placement, tailMain:
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-tooltip")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-tooltip")
+) {
   customElements.define("rough-tooltip", RoughTooltip);
 }

@@ -62,7 +62,9 @@ export interface RoughGenerator {
 // generator wrapper instead of allocating a fresh rough.js generator per call.
 const generator = rough.generator();
 
-function toFillPaths(drawable: ReturnType<typeof generator.rectangle>): { d: string }[] {
+function toFillPaths(
+  drawable: ReturnType<typeof generator.rectangle>,
+): { d: string }[] {
   return drawable.sets
     .filter((set) => set.type === "fillSketch" || set.type === "fillPath")
     .map((set) => ({ d: generator.opsToPath(set) }));
@@ -92,15 +94,27 @@ export function createRoughGenerator(seed: number): RoughGenerator {
       );
     },
     polygon(points, options) {
-      return generator.toPaths(generator.polygon(points, withDefaults(options)));
+      return generator.toPaths(
+        generator.polygon(points, withDefaults(options)),
+      );
     },
     rectangleFill(x, y, width, height, options) {
       // `fill` just has to be truthy to make rough.js generate fill sets;
       // the actual color always comes from the caller's own CSS instead.
-      return toFillPaths(generator.rectangle(x, y, width, height, { ...withDefaults(options), fill: "fill" }));
+      return toFillPaths(
+        generator.rectangle(x, y, width, height, {
+          ...withDefaults(options),
+          fill: "fill",
+        }),
+      );
     },
     ellipseFill(x, y, width, height, options) {
-      return toFillPaths(generator.ellipse(x, y, width, height, { ...withDefaults(options), fill: "fill" }));
+      return toFillPaths(
+        generator.ellipse(x, y, width, height, {
+          ...withDefaults(options),
+          fill: "fill",
+        }),
+      );
     },
   };
 }

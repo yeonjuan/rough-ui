@@ -91,25 +91,36 @@ export class RoughProgress extends HTMLElement {
   private render(force = false): void {
     const { width, height } = this.getBoundingClientRect();
     if (width === 0 || height === 0) return;
-    if (!force && width === this.lastWidth && height === this.lastHeight) return;
+    if (!force && width === this.lastWidth && height === this.lastHeight)
+      return;
     this.lastWidth = width;
     this.lastHeight = height;
 
     this.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
     const roughness = Number(this.getAttribute("roughness") ?? 1.5);
-    const value = Math.min(Math.max(Number(this.getAttribute("value") ?? 0), 0), 100);
+    const value = Math.min(
+      Math.max(Number(this.getAttribute("value") ?? 0), 0),
+      100,
+    );
     const seedAttr = this.getAttribute("seed");
     // Not derived from `value` — the track should stay the same shape as the
     // bar grows, not redraw its jitter on every change.
-    const seed = seedAttr !== null ? Number(seedAttr) : hashString("rough-progress");
+    const seed =
+      seedAttr !== null ? Number(seedAttr) : hashString("rough-progress");
     this.setAttribute("aria-valuenow", String(value));
 
     const innerWidth = Math.max(width - INSET * 2, 1);
     const innerHeight = Math.max(height - INSET * 2, 1);
     const generator = createRoughGenerator(seed);
 
-    const trackPaths = generator.rectangle(INSET, INSET, innerWidth, innerHeight, { roughness });
+    const trackPaths = generator.rectangle(
+      INSET,
+      INSET,
+      innerWidth,
+      innerHeight,
+      { roughness },
+    );
     this.trackGroup.replaceChildren(
       ...trackPaths.map(({ d }) => {
         const path = document.createElementNS(SVG_NS, "path");
@@ -141,6 +152,9 @@ export class RoughProgress extends HTMLElement {
   }
 }
 
-if (typeof customElements !== "undefined" && !customElements.get("rough-progress")) {
+if (
+  typeof customElements !== "undefined" &&
+  !customElements.get("rough-progress")
+) {
   customElements.define("rough-progress", RoughProgress);
 }

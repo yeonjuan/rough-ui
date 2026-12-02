@@ -14,9 +14,16 @@ export type StrikethroughPath = TextLinePath;
  * one stroke per visually-wrapped line, not one stroke through the whole
  * (possibly multi-line) box.
  */
-export function createStrikethroughPaths(lines: TextLineRect[], options: StrikethroughOptions = {}): StrikethroughPath[] {
+export function createStrikethroughPaths(
+  lines: TextLineRect[],
+  options: StrikethroughOptions = {},
+): StrikethroughPath[] {
   return createTextLinePaths(
-    lines.map((line) => ({ x: line.x, width: line.width, y: line.y + line.height / 2 })),
+    lines.map((line) => ({
+      x: line.x,
+      width: line.width,
+      y: line.y + line.height / 2,
+    })),
     options,
   );
 }

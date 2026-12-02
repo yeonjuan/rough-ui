@@ -57,5 +57,9 @@ export function RoughCheckbox({
     return () => el.removeEventListener("change", handleChange);
   }, [onChange]);
 
-  return createElement("rough-checkbox", { ref, class: className, style } as Record<string, unknown>, children);
+  return createElement(
+    "rough-checkbox",
+    { ref, class: className, style } as Record<string, unknown>,
+    children,
+  );
 }

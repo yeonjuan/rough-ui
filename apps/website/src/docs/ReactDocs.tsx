@@ -42,7 +42,14 @@ function ProgressDemo() {
         value={value}
         onChange={(event) => setValue(Number(event.target.value))}
       />
-      <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          flexWrap: "wrap",
+        }}
+      >
         <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <code>{"<progress>"}</code>
           <progress value={value} max={100} />
@@ -66,7 +73,10 @@ export function ReactDocs() {
       <DocSection id="getting-started" title="Getting Started">
         <p>React components wrapping the rough-ui custom elements.</p>
         <CodeBlock code={"npm install @rough-ui/react"} />
-        <p>Then import and render components directly — no manual registration needed:</p>
+        <p>
+          Then import and render components directly — no manual registration
+          needed:
+        </p>
         <CodeBlock code={'import { RoughBox } from "@rough-ui/react";'} />
       </DocSection>
 
@@ -105,7 +115,10 @@ export function ReactDocs() {
       </DocSection>
 
       <DocSection id="rough-underline" title="RoughUnderline">
-        <p>Draws a hand-drawn underline below its children (extra space below the text is reserved automatically).</p>
+        <p>
+          Draws a hand-drawn underline below its children (extra space below the
+          text is reserved automatically).
+        </p>
         <CodeBlock
           code={`<RoughUnderline>Basic underline</RoughUnderline>
 <RoughUnderline roughness={3}>More wobble</RoughUnderline>
@@ -136,8 +149,9 @@ export function ReactDocs() {
 
       <DocSection id="rough-circle" title="RoughCircle">
         <p>
-          Draws a hand-drawn oval around its children, like circling a word to call it out. The oval overshoots the
-          content box so corners stay inside it.
+          Draws a hand-drawn oval around its children, like circling a word to
+          call it out. The oval overshoots the content box so corners stay
+          inside it.
         </p>
         <CodeBlock
           code={`<RoughCircle>Basic circle</RoughCircle>
@@ -153,7 +167,9 @@ export function ReactDocs() {
       </DocSection>
 
       <DocSection id="rough-highlight" title="RoughHighlight">
-        <p>Draws a hand-drawn highlighter-style scribble behind its children.</p>
+        <p>
+          Draws a hand-drawn highlighter-style scribble behind its children.
+        </p>
         <CodeBlock
           code={`<RoughHighlight>Basic highlight</RoughHighlight>
 <RoughHighlight roughness={4}>roughness=4</RoughHighlight>
@@ -169,8 +185,9 @@ export function ReactDocs() {
 
       <DocSection id="rough-arrow" title="RoughArrow">
         <p>
-          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other components it takes no children — size
-          it with <code>className</code>/<code>style</code> and point it with <code>direction</code>.
+          Draws a hand-drawn arrow for pointing at nearby UI. Unlike the other
+          components it takes no children — size it with <code>className</code>/
+          <code>style</code> and point it with <code>direction</code>.
         </p>
         <CodeBlock
           code={`<RoughArrow direction="right" />
@@ -189,8 +206,9 @@ export function ReactDocs() {
 
       <DocSection id="rough-progress" title="RoughProgress">
         <p>
-          Draws a hand-drawn progress bar: a rough rectangle track with a hachure-filled bar inside it. Takes no
-          children — size it with <code>className</code>/<code>style</code>.
+          Draws a hand-drawn progress bar: a rough rectangle track with a
+          hachure-filled bar inside it. Takes no children — size it with{" "}
+          <code>className</code>/<code>style</code>.
         </p>
         <CodeBlock
           code={`<RoughProgress value={30} />
@@ -211,8 +229,10 @@ export function ReactDocs() {
 
       <DocSection id="rough-checkbox" title="RoughCheckbox">
         <p>
-          A hand-drawn checkbox — a rough box that gets a scribbled checkmark when checked. Pass <code>checked</code>{" "}
-          + <code>onChange</code> to control it, or leave <code>checked</code> unset for an uncontrolled checkbox.
+          A hand-drawn checkbox — a rough box that gets a scribbled checkmark
+          when checked. Pass <code>checked</code> + <code>onChange</code> to
+          control it, or leave <code>checked</code> unset for an uncontrolled
+          checkbox.
         </p>
         <CodeBlock
           code={`const [checked, setChecked] = useState(true);
@@ -235,8 +255,9 @@ export function ReactDocs() {
 
       <DocSection id="rough-radio" title="RoughRadio">
         <p>
-          A hand-drawn radio button — a rough circle that gets a scribbled dot when selected. Radios sharing a{" "}
-          <code>name</code> form a group; selecting one deselects the others.
+          A hand-drawn radio button — a rough circle that gets a scribbled dot
+          when selected. Radios sharing a <code>name</code> form a group;
+          selecting one deselects the others.
         </p>
         <CodeBlock
           code={`const [size, setSize] = useState("small");
@@ -255,7 +276,12 @@ export function ReactDocs() {
         <Preview>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {["small", "medium", "large"].map((option) => (
-              <RoughRadio key={option} name="react-size-demo" checked={size === option} onChange={() => setSize(option)}>
+              <RoughRadio
+                key={option}
+                name="react-size-demo"
+                checked={size === option}
+                onChange={() => setSize(option)}
+              >
                 {option}
               </RoughRadio>
             ))}
@@ -266,10 +292,11 @@ export function ReactDocs() {
 
       <DocSection id="rough-tooltip" title="RoughTooltip">
         <p>
-          Wraps a trigger (its children) and shows a hand-drawn speech-bubble tooltip near it on hover or focus.{" "}
-          <code>placement</code> is the preferred side — it flips to the opposite side when there isn't enough room,
-          and the tail stays pointed at the trigger even if the bubble has to shift to stay on screen. Press Escape
-          to dismiss.
+          Wraps a trigger (its children) and shows a hand-drawn speech-bubble
+          tooltip near it on hover or focus. <code>placement</code> is the
+          preferred side — it flips to the opposite side when there isn't enough
+          room, and the tail stays pointed at the trigger even if the bubble has
+          to shift to stay on screen. Press Escape to dismiss.
         </p>
         <CodeBlock
           code={`<RoughTooltip text="Appears above" placement="top">
@@ -300,9 +327,10 @@ export function ReactDocs() {
 
       <DocSection id="rough-switch" title="RoughSwitch">
         <p>
-          A hand-drawn toggle switch — a rough track with a knob that slides to the other side when toggled. Pass{" "}
-          <code>checked</code> + <code>onChange</code> to control it, or leave <code>checked</code> unset for an
-          uncontrolled switch.
+          A hand-drawn toggle switch — a rough track with a knob that slides to
+          the other side when toggled. Pass <code>checked</code> +{" "}
+          <code>onChange</code> to control it, or leave <code>checked</code>{" "}
+          unset for an uncontrolled switch.
         </p>
         <CodeBlock
           code={`const [notifications, setNotifications] = useState(true);
@@ -325,12 +353,15 @@ export function ReactDocs() {
 
       <DocSection id="rough-callout" title="RoughCallout">
         <p>
-          Wraps a target (its children) and shows an always-visible hand-drawn note beside it, connected by a{" "}
-          <code>type</code>-styled connector — a plain <code>line</code>, an <code>arrow</code> pointing at the
-          target, or <code>arrow-reverse</code> pointing back at the note. <code>placement</code> also accepts
-          diagonals (<code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>,{" "}
-          <code>bottom-right</code>). Unlike <code>RoughTooltip</code>, it doesn't wait for hover/focus — it's always
-          shown, flipping (per axis, for diagonals) if there isn't enough room.
+          Wraps a target (its children) and shows an always-visible hand-drawn
+          note beside it, connected by a <code>type</code>-styled connector — a
+          plain <code>line</code>, an <code>arrow</code> pointing at the target,
+          or <code>arrow-reverse</code> pointing back at the note.{" "}
+          <code>placement</code> also accepts diagonals (<code>top-left</code>,{" "}
+          <code>top-right</code>, <code>bottom-left</code>,{" "}
+          <code>bottom-right</code>). Unlike <code>RoughTooltip</code>, it
+          doesn't wait for hover/focus — it's always shown, flipping (per axis,
+          for diagonals) if there isn't enough room.
         </p>
         <CodeBlock
           code={`<RoughCallout text="Plain line" type="line" placement="top">
@@ -348,18 +379,36 @@ export function ReactDocs() {
         />
         <Preview>
           <div
-            style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 56, padding: "56px 40px 16px" }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 56,
+              padding: "56px 40px 16px",
+            }}
           >
             <RoughCallout text="Plain line" type="line" placement="top">
               <button>Line</button>
             </RoughCallout>
-            <RoughCallout text="Points with an arrow" type="arrow" placement="top">
+            <RoughCallout
+              text="Points with an arrow"
+              type="arrow"
+              placement="top"
+            >
               <button>Arrow</button>
             </RoughCallout>
-            <RoughCallout text="Reversed arrow" type="arrow-reverse" placement="top">
+            <RoughCallout
+              text="Reversed arrow"
+              type="arrow-reverse"
+              placement="top"
+            >
               <button>Reversed</button>
             </RoughCallout>
-            <RoughCallout text="Diagonal placement" type="arrow" placement="top-right">
+            <RoughCallout
+              text="Diagonal placement"
+              type="arrow"
+              placement="top-right"
+            >
               <button>Diagonal</button>
             </RoughCallout>
           </div>

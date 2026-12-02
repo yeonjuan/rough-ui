@@ -11,14 +11,16 @@ export const seedProp: PropDef = {
   name: "seed",
   type: "number",
   defaultValue: "derived from text content",
-  description: "Fixes the jitter so the same input always draws the same shape.",
+  description:
+    "Fixes the jitter so the same input always draws the same shape.",
 };
 
 export const passesProp: PropDef = {
   name: "passes",
   type: "number",
   defaultValue: "2",
-  description: "Number of overlapping rough.js strokes drawn (ink build-up look).",
+  description:
+    "Number of overlapping rough.js strokes drawn (ink build-up look).",
 };
 
 export const directionProp: PropDef = {
@@ -46,26 +48,44 @@ export const disabledProp: PropDef = {
   name: "disabled",
   type: "boolean",
   defaultValue: "false",
-  description: "Disables clicking/keyboard toggling and removes it from the tab order.",
+  description:
+    "Disables clicking/keyboard toggling and removes it from the tab order.",
 };
 
 export const nameProp: PropDef = {
   name: "name",
   type: "string",
   defaultValue: "—",
-  description: "Radios sharing a name (within the same root) form a group — only one can be checked.",
+  description:
+    "Radios sharing a name (within the same root) form a group — only one can be checked.",
 };
 
 export const lineProps: PropDef[] = [roughnessProp, passesProp, seedProp];
 export const shapeProps: PropDef[] = [roughnessProp, seedProp];
-export const arrowProps: PropDef[] = [directionProp, roughnessProp, passesProp, seedProp];
+export const arrowProps: PropDef[] = [
+  directionProp,
+  roughnessProp,
+  passesProp,
+  seedProp,
+];
 export const progressProps: PropDef[] = [
   valueProp,
   roughnessProp,
   { ...seedProp, defaultValue: "fixed (track stays put as value changes)" },
 ];
-export const checkboxProps: PropDef[] = [checkedProp, disabledProp, roughnessProp, seedProp];
-export const radioProps: PropDef[] = [nameProp, checkedProp, disabledProp, roughnessProp, seedProp];
+export const checkboxProps: PropDef[] = [
+  checkedProp,
+  disabledProp,
+  roughnessProp,
+  seedProp,
+];
+export const radioProps: PropDef[] = [
+  nameProp,
+  checkedProp,
+  disabledProp,
+  roughnessProp,
+  seedProp,
+];
 
 export const tooltipTextProp: PropDef = {
   name: "text",
@@ -78,7 +98,8 @@ export const tooltipPlacementProp: PropDef = {
   name: "placement",
   type: '"top" | "bottom" | "left" | "right"',
   defaultValue: '"top"',
-  description: "Preferred side relative to the trigger. Flips to the opposite side if there's no room.",
+  description:
+    "Preferred side relative to the trigger. Flips to the opposite side if there's no room.",
 };
 
 export const tooltipProps: PropDef[] = [
@@ -100,7 +121,8 @@ export const calloutPlacementProp: PropDef = {
   name: "placement",
   type: '"top" | "bottom" | "left" | "right" | "top-left" | "top-right" | "bottom-left" | "bottom-right"',
   defaultValue: '"top"',
-  description: "Preferred placement relative to the target. Flips (per axis, for diagonals) if there's no room.",
+  description:
+    "Preferred placement relative to the target. Flips (per axis, for diagonals) if there's no room.",
 };
 
 export const calloutProps: PropDef[] = [

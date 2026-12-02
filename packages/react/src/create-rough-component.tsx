@@ -16,7 +16,10 @@ export interface RoughLineProps extends RoughShapeProps {
   passes?: number;
 }
 
-function applyAttributes(element: HTMLElement, attrs: Record<string, number | string | undefined>): void {
+function applyAttributes(
+  element: HTMLElement,
+  attrs: Record<string, number | string | undefined>,
+): void {
   for (const [name, value] of Object.entries(attrs)) {
     if (value === undefined) element.removeAttribute(name);
     else element.setAttribute(name, String(value));
@@ -38,26 +41,28 @@ export function createRoughComponent<P extends RoughShapeProps>(
   tagName: string,
   pickAttributes: (props: P) => Record<string, number | string | undefined>,
 ) {
-  return forwardRef<HTMLElement, P>(function RoughComponent(props, forwardedRef) {
-    const { className, style, children } = props;
-    const elementRef = useRef<HTMLElement | null>(null);
+  return forwardRef<HTMLElement, P>(
+    function RoughComponent(props, forwardedRef) {
+      const { className, style, children } = props;
+      const elementRef = useRef<HTMLElement | null>(null);
 
-    useEffect(() => {
-      const element = elementRef.current;
-      if (element) applyAttributes(element, pickAttributes(props as P));
-    });
+      useEffect(() => {
+        const element = elementRef.current;
+        if (element) applyAttributes(element, pickAttributes(props as P));
+      });
 
-    return createElement(
-      tagName,
-      {
-        ref: (node: HTMLElement | null) => {
-          elementRef.current = node;
-          setRef(forwardedRef, node);
-        },
-        class: className,
-        style,
-      } as Record<string, unknown>,
-      children,
-    );
-  });
+      return createElement(
+        tagName,
+        {
+          ref: (node: HTMLElement | null) => {
+            elementRef.current = node;
+            setRef(forwardedRef, node);
+          },
+          class: className,
+          style,
+        } as Record<string, unknown>,
+        children,
+      );
+    },
+  );
 }

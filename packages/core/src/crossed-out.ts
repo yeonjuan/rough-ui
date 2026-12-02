@@ -34,7 +34,25 @@ export function createCrossedOutPaths(
   const y2 = height + padding;
 
   return [
-    ...createLineStrokePasses(generator, random, x1, y1, x2, y2, roughness, passes),
-    ...createLineStrokePasses(generator, random, x2, y1, x1, y2, roughness, passes),
+    ...createLineStrokePasses(
+      generator,
+      random,
+      x1,
+      y1,
+      x2,
+      y2,
+      roughness,
+      passes,
+    ),
+    ...createLineStrokePasses(
+      generator,
+      random,
+      x2,
+      y1,
+      x1,
+      y2,
+      roughness,
+      passes,
+    ),
   ];
 }

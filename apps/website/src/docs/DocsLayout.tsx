@@ -22,7 +22,9 @@ function jumpTo(id: string, event: MouseEvent<HTMLAnchorElement>) {
   // nav also uses (for the web-components/react tab) and would otherwise
   // get clobbered by these in-page anchors.
   event.preventDefault();
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document
+    .getElementById(id)
+    ?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export function DocsLayout({ children }: { children: ReactNode }) {
@@ -33,7 +35,10 @@ export function DocsLayout({ children }: { children: ReactNode }) {
           <ul>
             {SECTIONS.map((section) => (
               <li key={section.id}>
-                <a href={`#${section.id}`} onClick={(event) => jumpTo(section.id, event)}>
+                <a
+                  href={`#${section.id}`}
+                  onClick={(event) => jumpTo(section.id, event)}
+                >
                   {section.label}
                 </a>
               </li>

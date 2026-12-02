@@ -22,7 +22,16 @@ export interface RoughSwitchProps {
 }
 
 /** React wrapper around `<rough-switch>`. */
-export function RoughSwitch({ checked, disabled, roughness, seed, onChange, className, style, children }: RoughSwitchProps) {
+export function RoughSwitch({
+  checked,
+  disabled,
+  roughness,
+  seed,
+  onChange,
+  className,
+  style,
+  children,
+}: RoughSwitchProps) {
   const ref = useRef<RoughSwitchElement | null>(null);
 
   useEffect(() => {
@@ -48,5 +57,9 @@ export function RoughSwitch({ checked, disabled, roughness, seed, onChange, clas
     return () => el.removeEventListener("change", handleChange);
   }, [onChange]);
 
-  return createElement("rough-switch", { ref, class: className, style } as Record<string, unknown>, children);
+  return createElement(
+    "rough-switch",
+    { ref, class: className, style } as Record<string, unknown>,
+    children,
+  );
 }
