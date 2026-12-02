@@ -1,10 +1,33 @@
 {
   "name": "@rough-ui/web-components",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-agnostic custom elements for rough-ui",
   "license": "MIT",
+  "author": "YeonJuan",
+  "homepage": "https://github.com/yeonjuan/rough-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeonjuan/rough-ui.git",
+    "directory": "packages/web-components"
+  },
+  "bugs": "https://github.com/yeonjuan/rough-ui/issues",
+  "keywords": [
+    "rough",
+    "roughjs",
+    "hand-drawn",
+    "sketchy",
+    "ui",
+    "web-components",
+    "custom-elements"
+  ],
   "type": "module",
   "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist"
   ],

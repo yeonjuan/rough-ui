@@ -1,10 +1,32 @@
 {
   "name": "@rough-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React bindings for rough-ui",
   "license": "MIT",
+  "author": "YeonJuan",
+  "homepage": "https://github.com/yeonjuan/rough-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeonjuan/rough-ui.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/yeonjuan/rough-ui/issues",
+  "keywords": [
+    "rough",
+    "roughjs",
+    "hand-drawn",
+    "sketchy",
+    "ui",
+    "react"
+  ],
   "type": "module",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist"
   ],
