@@ -10,7 +10,7 @@ export type CalloutPlacement =
   | "top-right"
   | "bottom-left"
   | "bottom-right";
-export type CalloutType = "line" | "arrow";
+export type CalloutType = "line" | "arrow" | "arrow-reverse";
 
 export interface RoughCalloutProps extends RoughShapeProps {
   /** The callout's content. */
@@ -23,7 +23,7 @@ export interface RoughCalloutProps extends RoughShapeProps {
 
 /**
  * React wrapper around `<rough-callout>`. Wraps a target (its children) and shows an
- * always-visible note beside it, connected by a `line` or `arrow` connector.
+ * always-visible note beside it, connected by a `line`, `arrow`, or `arrow-reverse` connector.
  */
 export const RoughCallout = createRoughComponent<RoughCalloutProps>(
   "rough-callout",

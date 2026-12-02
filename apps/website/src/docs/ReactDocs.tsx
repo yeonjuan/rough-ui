@@ -326,10 +326,11 @@ export function ReactDocs() {
       <DocSection id="rough-callout" title="RoughCallout">
         <p>
           Wraps a target (its children) and shows an always-visible hand-drawn note beside it, connected by a{" "}
-          <code>type</code>-styled connector — a plain <code>line</code> or an <code>arrow</code>.{" "}
-          <code>placement</code> also accepts diagonals (<code>top-left</code>, <code>top-right</code>,{" "}
-          <code>bottom-left</code>, <code>bottom-right</code>). Unlike <code>RoughTooltip</code>, it doesn't wait for
-          hover/focus — it's always shown, flipping (per axis, for diagonals) if there isn't enough room.
+          <code>type</code>-styled connector — a plain <code>line</code>, an <code>arrow</code> pointing at the
+          target, or <code>arrow-reverse</code> pointing back at the note. <code>placement</code> also accepts
+          diagonals (<code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>,{" "}
+          <code>bottom-right</code>). Unlike <code>RoughTooltip</code>, it doesn't wait for hover/focus — it's always
+          shown, flipping (per axis, for diagonals) if there isn't enough room.
         </p>
         <CodeBlock
           code={`<RoughCallout text="Plain line" type="line" placement="top">
@@ -337,6 +338,9 @@ export function ReactDocs() {
 </RoughCallout>
 <RoughCallout text="Points with an arrow" type="arrow" placement="top">
   <button>Arrow</button>
+</RoughCallout>
+<RoughCallout text="Reversed arrow" type="arrow-reverse" placement="top">
+  <button>Reversed</button>
 </RoughCallout>
 <RoughCallout text="Diagonal placement" type="arrow" placement="top-right">
   <button>Diagonal</button>
@@ -351,6 +355,9 @@ export function ReactDocs() {
             </RoughCallout>
             <RoughCallout text="Points with an arrow" type="arrow" placement="top">
               <button>Arrow</button>
+            </RoughCallout>
+            <RoughCallout text="Reversed arrow" type="arrow-reverse" placement="top">
+              <button>Reversed</button>
             </RoughCallout>
             <RoughCallout text="Diagonal placement" type="arrow" placement="top-right">
               <button>Diagonal</button>

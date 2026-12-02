@@ -90,9 +90,10 @@ export const tooltipProps: PropDef[] = [
 
 export const calloutTypeProp: PropDef = {
   name: "type",
-  type: '"line" | "arrow"',
+  type: '"line" | "arrow" | "arrow-reverse"',
   defaultValue: '"line"',
-  description: "The connector style linking the note to the target.",
+  description:
+    "The connector style linking the note to the target: a plain line, an arrow pointing at the target, or arrow-reverse pointing back at the note.",
 };
 
 export const calloutPlacementProp: PropDef = {

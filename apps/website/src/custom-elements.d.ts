@@ -53,7 +53,7 @@ type RoughCalloutAttrs = {
     | "top-right"
     | "bottom-left"
     | "bottom-right";
-  type?: "line" | "arrow";
+  type?: "line" | "arrow" | "arrow-reverse";
   roughness?: string | number;
   seed?: string | number;
 };

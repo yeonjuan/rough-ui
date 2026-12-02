@@ -8,8 +8,8 @@ type Placement = VerticalPart | HorizontalPart | `${VerticalPart}-${HorizontalPa
 const VERTICALS: VerticalPart[] = ["top", "bottom"];
 const HORIZONTALS: HorizontalPart[] = ["left", "right"];
 
-type ConnectorType = "line" | "arrow";
-const CONNECTOR_TYPES: ConnectorType[] = ["line", "arrow"];
+type ConnectorType = "line" | "arrow" | "arrow-reverse";
+const CONNECTOR_TYPES: ConnectorType[] = ["line", "arrow", "arrow-reverse"];
 
 const BOX_INSET = 2;
 const LEADER_LENGTH = 14;
@@ -18,6 +18,7 @@ const LEADER_LENGTH = 14;
 const DIAG_OFFSET = LEADER_LENGTH / Math.SQRT2;
 const CONNECTOR_MARGIN = 10;
 const HEAD_LENGTH = 8;
+const TIP_CLEARANCE = 6;
 const HEAD_ANGLE = (25 * Math.PI) / 180;
 const GAP = LEADER_LENGTH;
 const VIEWPORT_MARGIN = 8;
@@ -83,10 +84,12 @@ interface ConnectorAnchors {
 /**
  * `<rough-callout>` wraps a target (its slotted content) and shows an
  * always-visible hand-drawn note beside it, linked by a connector styled by
- * `type`: a plain `line` or an `arrow`. `placement` also accepts the 4
- * diagonals (`top-left`, `top-right`, `bottom-left`, `bottom-right`). Unlike
- * `<rough-tooltip>`, it doesn't wait for hover/focus — it's always shown,
- * flipping to the opposite side when there isn't enough viewport room.
+ * `type`: a plain `line`, an `arrow` pointing at the target, or
+ * `arrow-reverse` pointing back at the note instead. `placement` also
+ * accepts the 4 diagonals (`top-left`, `top-right`, `bottom-left`,
+ * `bottom-right`). Unlike `<rough-tooltip>`, it doesn't wait for hover/focus
+ * — it's always shown, flipping to the opposite side when there isn't
+ * enough viewport room.
  */
 export class RoughCallout extends HTMLElement {
   static readonly observedAttributes = ["text", "placement", "type", "roughness", "seed"];
@@ -283,7 +286,7 @@ function diagonalAnchors(width: number, height: number, v: VerticalPart, h: Hori
   };
 }
 
-/** Draws the connector as a shaft, with a two-stroke arrowhead added for `arrow`. */
+/** Draws the connector as a shaft, with a two-stroke arrowhead added at the tip for `arrow`/`arrow-reverse`. */
 function drawConnector(
   generator: RoughGenerator,
   type: ConnectorType,
@@ -291,13 +294,30 @@ function drawConnector(
   roughness: number,
 ): { d: string }[] {
   const shaft = generator.line(boxEdge[0], boxEdge[1], targetEdge[0], targetEdge[1], { roughness });
-  if (type !== "arrow") return shaft;
+  if (type !== "arrow" && type !== "arrow-reverse") return shaft;
+
+  // `arrow` points at the target, so its tip sits at targetEdge (which
+  // already has clearance from the actual target via GAP/LEADER_LENGTH)
+  // with the head lines doubling back toward the box (outwardAngle + PI).
+  // `arrow-reverse` flips which end gets the tip, but boxEdge sits right on
+  // the box's own rough border (BOX_INSET), so the tip is nudged outward
+  // along the shaft first — otherwise the arrowhead strokes land on top of
+  // the border and read as no arrowhead at all.
+  const [tipX, tipY, headBaseAngle] =
+    type === "arrow"
+      ? [targetEdge[0], targetEdge[1], outwardAngle + Math.PI]
+      : [
+          boxEdge[0] + TIP_CLEARANCE * Math.cos(outwardAngle),
+          boxEdge[1] + TIP_CLEARANCE * Math.sin(outwardAngle),
+          outwardAngle,
+        ];
+  const tip: [number, number] = [tipX, tipY];
 
   const paths = [...shaft];
-  for (const headAngle of [outwardAngle + Math.PI - HEAD_ANGLE, outwardAngle + Math.PI + HEAD_ANGLE]) {
-    const hx = targetEdge[0] + HEAD_LENGTH * Math.cos(headAngle);
-    const hy = targetEdge[1] + HEAD_LENGTH * Math.sin(headAngle);
-    paths.push(...generator.line(targetEdge[0], targetEdge[1], hx, hy, { roughness }));
+  for (const headAngle of [headBaseAngle - HEAD_ANGLE, headBaseAngle + HEAD_ANGLE]) {
+    const hx = tip[0] + HEAD_LENGTH * Math.cos(headAngle);
+    const hy = tip[1] + HEAD_LENGTH * Math.sin(headAngle);
+    paths.push(...generator.line(tip[0], tip[1], hx, hy, { roughness }));
   }
   return paths;
 }
