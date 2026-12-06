@@ -1,6 +1,6 @@
 {
   "name": "@rough-ui/web-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic custom elements for rough-ui",
   "license": "MIT",
   "author": "YeonJuan",
