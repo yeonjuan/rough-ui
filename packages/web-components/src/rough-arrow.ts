@@ -44,6 +44,17 @@ const TEMPLATE = `
  * — size it with CSS `width`/`height` and point it with `direction`.
  */
 export class RoughArrow extends HTMLElement {
+  /**
+   * - `direction` (`"right" | "left" | "up" | "down"`, default `"right"`)
+   *   — which way the arrow points.
+   * - `roughness` (number, default `1.5`) — sketchiness of the strokes.
+   * - `passes` (number, default `2`) — overlapping strokes drawn (ink
+   *   build-up look).
+   * - `seed` (number, default: hash of `direction`) — fixes the jitter so
+   *   re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "direction",
     "roughness",

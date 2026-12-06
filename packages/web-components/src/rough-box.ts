@@ -41,6 +41,13 @@ const TEMPLATE = `
  * is set.
  */
 export class RoughBox extends HTMLElement {
+  /**
+   * - `roughness` (number, default `1.5`) — sketchiness of the border.
+   * - `seed` (number, default: hash of the element's text) — fixes the
+   *   jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = ["roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;

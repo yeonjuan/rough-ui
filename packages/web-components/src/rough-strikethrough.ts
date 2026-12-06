@@ -51,6 +51,15 @@ const TEMPLATE = `
  * default, so it stays identical across re-renders unless `seed` is set.
  */
 export class RoughStrikethrough extends HTMLElement {
+  /**
+   * - `roughness` (number, default `1.5`) — sketchiness of the line.
+   * - `passes` (number, default `2`) — overlapping strokes drawn (ink
+   *   build-up look).
+   * - `seed` (number, default: hash of the element's text) — fixes the
+   *   jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "roughness",
     "passes",

@@ -1,0 +1,112 @@
+# @rough-ui/react
+
+React wrappers around `@rough-ui/web-components`' custom elements —
+hand-drawn, sketchy UI primitives built on rough.js. Installing this
+package pulls in `@rough-ui/web-components` and `@rough-ui/core`
+automatically; the underlying custom elements are registered as a side
+effect of importing this package, so there's no separate import needed.
+
+## Install / import
+
+```sh
+npm install @rough-ui/react
+```
+```tsx
+import { RoughBox } from "@rough-ui/react";
+
+function Example() {
+  return <RoughBox>Hello</RoughBox>;
+}
+```
+
+Requires `react >= 18` as a peer dependency.
+
+## Prop naming
+
+Every prop name matches its underlying custom-element attribute name
+exactly (e.g. `roughness`, `seed`, `color`, `passes`, `value`, `text`,
+`placement`, `type`, `direction`, `checked`, `disabled`, `name`). Numeric
+and string props are applied via `setAttribute` in an effect, not passed
+as raw JSX attributes.
+
+All components also accept the standard `className`, `style`, `children`.
+Components built on `RoughShapeProps`/`RoughLineProps` (box, circle,
+highlight, text decorations, arrow, progress, tooltip, callout) type
+`style` as `RoughCSSProperties` (adds an index signature for `--custom`
+properties on top of React's `CSSProperties`) and forward a `ref` to the
+underlying `HTMLElement`. `RoughCheckbox`/`RoughRadio`/`RoughSwitch` have
+their own prop interface (see below) and type `style` as plain
+`CSSProperties`, with no `ref` forwarding.
+
+## Common props (`RoughShapeProps`, most components)
+
+- `roughness?: number` (default `1.5`) — sketchiness amount.
+- `seed?: number` (default: hash derived from the element's own text or
+  relevant content) — fixes the jitter so the same input always draws
+  the same shape across re-renders. Set explicitly to override.
+- `color?: string` (default `currentColor`) — shorthand for the
+  `--rough-stroke-color` CSS custom property. Other visual knobs are CSS
+  custom properties only, set via `style`: `--rough-stroke-width`, and
+  (progress bar only) `--rough-fill-color` / `--rough-fill-width`.
+
+`RoughLineProps` extends `RoughShapeProps` with:
+- `passes?: number` (default `2`) — overlapping strokes drawn for an ink
+  build-up look. (Strikethrough/underline/crossed-out/arrow only.)
+
+## Components
+
+### Text decorations (wrap `children`)
+
+- `RoughStrikethrough` — `roughness`, `passes`, `seed`, `color`.
+- `RoughUnderline` — `roughness`, `passes`, `seed`, `color` (host reserves
+  extra bottom padding so the line doesn't overlap the text).
+- `RoughCrossedOut` — `roughness`, `passes`, `seed`, `color`.
+- `RoughHighlight` — `roughness`, `seed`, `color` (default
+  `rgba(255, 212, 0, 0.55)`).
+
+### Borders (wrap `children`)
+
+- `RoughBox` — `roughness`, `seed`, `color`.
+- `RoughCircle` — `roughness`, `seed`, `color` (oval overshoots the
+  content box so corners stay inside it).
+
+### No children — size with CSS width/height (via `style`)
+
+- `RoughArrow` — `direction?: ArrowDirection` (`"right" | "left" | "up" |
+  "down"`, default `"right"`), `roughness`, `passes`, `seed` (default:
+  hash of `direction`), `color`.
+- `RoughProgress` — `value?: number` (default `0`, clamped 0-100),
+  `roughness`, `color` (track; bar fill uses `--rough-fill-color`),
+  `seed` (default: fixed, NOT derived from `value`).
+
+### Form controls (real stateful controls; `children` = label)
+
+These three do NOT use the `createRoughComponent` helper / `RoughShapeProps`
+— they have their own prop interface with a different `onChange` shape
+(`(checked: boolean) => void`, not a `ChangeEvent`). `checked` is
+controlled when passed (updated via effect on every change) or omit it
+and read state from `onChange` for uncontrolled use.
+
+- `RoughCheckbox` — `checked?: boolean`, `disabled?: boolean`,
+  `roughness?: number`, `seed?: number`, `color?: string`,
+  `onChange?: (checked: boolean) => void`.
+- `RoughRadio` — same, plus `name?: string` (radios sharing `name`
+  within the same root form a group).
+- `RoughSwitch` — same as `RoughCheckbox`.
+
+### Overlays (wrap a trigger as `children`)
+
+- `RoughTooltip` — `text: string` (**required**), `placement?: TooltipPlacement`
+  (`"top" | "bottom" | "left" | "right"`, default `"top"`, flips near
+  viewport edges), `roughness`, `seed`, `color`. Shows on hover/focus.
+- `RoughCallout` — `text: string` (**required**), `placement?: CalloutPlacement`
+  (`"top" | "bottom" | "left" | "right" | "top-left" | "top-right" |
+  "bottom-left" | "bottom-right"`, default `"top"`), `type?: CalloutType`
+  (`"line" | "arrow" | "arrow-reverse"`, default `"line"`), `roughness`,
+  `seed`, `color`. Always visible, no hover/focus gate.
+
+## Other exports
+
+- `ROUGH_UI_VERSION` — package version string.
+- `RoughUIProvider` — currently a no-op passthrough for `children`;
+  reserved for future shared config, not required to use any component.

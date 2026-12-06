@@ -58,6 +58,20 @@ const TEMPLATE = `
  * radio inputs.
  */
 export class RoughRadio extends HTMLElement {
+  /**
+   * - `checked` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.checked` property; selecting one deselects siblings sharing
+   *   `name` within the same root.
+   * - `disabled` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.disabled` property; blocks click/keyboard selection.
+   * - `name` (string, default `""`) — groups radios within the same root
+   *   so selecting one deselects the others.
+   * - `roughness` (number, default `1.5`) — sketchiness of the circle/dot.
+   * - `seed` (number, default: hash of the element's text, or `"radio"`
+   *   if empty) — fixes the jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "checked",
     "disabled",

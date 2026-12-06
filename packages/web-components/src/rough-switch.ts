@@ -86,6 +86,17 @@ const TEMPLATE = `
  * only redrawn when `roughness`/`seed` actually change.
  */
 export class RoughSwitch extends HTMLElement {
+  /**
+   * - `checked` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.checked` property; also moves the knob via CSS.
+   * - `disabled` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.disabled` property; blocks click/keyboard toggling.
+   * - `roughness` (number, default `1.5`) — sketchiness of track/knob.
+   * - `seed` (number, default: hash of the element's text, or `"switch"`
+   *   if empty) — fixes the jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "checked",
     "disabled",

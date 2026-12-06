@@ -1,0 +1,40 @@
+# @rough-ui/core
+
+Framework-agnostic rendering core for rough-ui, wrapping rough.js. Most
+users don't need this directly — use `@rough-ui/web-components` (plain
+JS/HTML) or `@rough-ui/react` instead, both of which depend on this
+package already. Reach for this package directly only when building a
+custom rough-ui-style integration for a framework those two don't cover
+(e.g. Vue, Svelte) — it gives you raw SVG path data to render yourself.
+
+## Install
+
+```sh
+npm install @rough-ui/core
+```
+
+## Exports
+
+- `createRoughGenerator(seed: number): RoughGenerator` — a rough.js
+  generator pinned to one seed, so every shape drawn through it jitters
+  consistently. Methods: `rectangle`, `line`, `ellipse`, `polygon` (each
+  returns `PathInfo[]`, i.e. `{ d: string }[]` SVG path data), plus
+  `rectangleFill`/`ellipseFill` (hachure-only fill strokes, no outline —
+  what `<rough-highlight>` and the radio/switch dot use).
+- `hashString(input: string): number` — deterministic hash used to
+  derive a stable `seed` from an element's own text/content when no
+  explicit seed is given.
+- `createSeededRandom(seed: number)` — seeded PRNG helper.
+- `createStrikethroughPaths`, `createUnderlinePaths`, `createCrossedOutPaths`,
+  `createArrowPaths` — path generators for the text-decoration and arrow
+  shapes specifically (used internally by the matching web-components).
+- Types: `RoughGenerator`, `RoughOptions` (re-export of rough.js's
+  `Options`), `PathInfo`, `StrikethroughOptions`/`StrikethroughPath`,
+  `UnderlineOptions`/`UnderlinePath`, `CrossedOutOptions`/`CrossedOutPath`,
+  `ArrowOptions`/`ArrowPath`/`ArrowDirection`, `TextLineRect`.
+- `ROUGH_UI_VERSION` — package version string.
+
+## Defaults baked into `createRoughGenerator`
+
+`roughness: 1.5`, `bowing: 1`, `strokeWidth: 1.5`, `fillStyle: "hachure"`
+— override per-call via the `options` argument on any method.

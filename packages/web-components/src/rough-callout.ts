@@ -95,6 +95,21 @@ interface ConnectorAnchors {
  * enough viewport room.
  */
 export class RoughCallout extends HTMLElement {
+  /**
+   * - `text` (string, default `""`) — the note's content.
+   * - `placement` (`"top" | "bottom" | "left" | "right" | "top-left" |
+   *   "top-right" | "bottom-left" | "bottom-right"`, default `"top"`) —
+   *   preferred side/corner; flips to the opposite side when there isn't
+   *   enough viewport room.
+   * - `type` (`"line" | "arrow" | "arrow-reverse"`, default `"line"`) —
+   *   connector style: a plain line, an arrow pointing at the target, or
+   *   an arrow pointing back at the note.
+   * - `roughness` (number, default `1.5`) — sketchiness of box/connector.
+   * - `seed` (number, default: hash of `text`, or `"callout"` if empty) —
+   *   fixes the jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "text",
     "placement",

@@ -42,6 +42,13 @@ const TEMPLATE = `
  * re-renders unless `seed` is set.
  */
 export class RoughHighlight extends HTMLElement {
+  /**
+   * - `roughness` (number, default `1.5`) — sketchiness of the scribble.
+   * - `seed` (number, default: hash of the element's text) — fixes the
+   *   jitter so re-renders stay identical.
+   * - `color` (string, default `rgba(255, 212, 0, 0.55)`) — shorthand for
+   *   the `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = ["roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;

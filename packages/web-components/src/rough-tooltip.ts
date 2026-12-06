@@ -70,6 +70,17 @@ const TEMPLATE = `
  * the bubble has to shift to stay on screen.
  */
 export class RoughTooltip extends HTMLElement {
+  /**
+   * - `text` (string, default `""`) — the tooltip bubble's content.
+   * - `placement` (`"top" | "bottom" | "left" | "right"`, default `"top"`)
+   *   — preferred side; flips to the opposite side when there isn't
+   *   enough viewport room.
+   * - `roughness` (number, default `1.5`) — sketchiness of the bubble outline.
+   * - `seed` (number, default: hash of `text`, or `"tooltip"` if empty) —
+   *   fixes the jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "text",
     "placement",

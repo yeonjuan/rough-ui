@@ -1,0 +1,126 @@
+# @rough-ui/web-components
+
+Framework-agnostic custom elements for rough-ui — hand-drawn, sketchy UI
+primitives built on rough.js. No dependencies beyond `@rough-ui/core`.
+Using React? Use `@rough-ui/react` instead, which wraps these elements.
+
+## Install / import
+
+```sh
+npm install @rough-ui/web-components
+```
+```ts
+import "@rough-ui/web-components"; // registers all elements as a side effect
+```
+```html
+<rough-box>Hello</rough-box>
+```
+
+## Common attributes (most elements)
+
+- `roughness` (number, default `1.5`) — sketchiness amount.
+- `seed` (number, default: hash derived from the element's own text or
+  relevant content) — fixes the jitter so the same input always draws
+  the same shape across re-renders. Set explicitly to override.
+- `color` (string, default `currentColor`) — shorthand for the
+  `--rough-stroke-color` CSS custom property. Other visual knobs are CSS
+  custom properties only: `--rough-stroke-width`, and (progress bar
+  only) `--rough-fill-color` / `--rough-fill-width`.
+- `passes` (number, default `2`, text-decoration elements + arrow only)
+  — overlapping strokes drawn for an ink build-up look.
+
+Boolean attributes (`checked`, `disabled`) follow standard HTML
+presence-based semantics (present = true) and are mirrored by same-named
+JS properties on the element (`.checked`, `.disabled`).
+
+## Elements
+
+### Text decorations (wrap slotted content)
+
+**`<rough-strikethrough>`** — hand-drawn strikethrough line.
+`roughness`, `passes`, `seed`, `color`.
+
+**`<rough-underline>`** — hand-drawn underline (host reserves extra
+bottom padding so the line doesn't overlap the text).
+`roughness`, `passes`, `seed`, `color`.
+
+**`<rough-crossed-out>`** — hand-drawn "X" scribbled over the content.
+`roughness`, `passes`, `seed`, `color`.
+
+**`<rough-highlight>`** — highlighter-style hachure scribble behind the
+content (no outline). `roughness`, `seed`, `color` (default
+`rgba(255, 212, 0, 0.55)`).
+
+### Borders (wrap slotted content)
+
+**`<rough-box>`** — hand-drawn rectangle border.
+`roughness`, `seed`, `color`.
+
+**`<rough-circle>`** — hand-drawn oval (overshoots the content box so
+corners stay inside it). `roughness`, `seed`, `color`.
+
+### No slotted content — size with CSS width/height
+
+**`<rough-arrow>`** — hand-drawn arrow.
+- `direction` (`"right" | "left" | "up" | "down"`, default `"right"`)
+- `roughness`, `passes`, `seed` (default: hash of `direction`), `color`
+
+**`<rough-progress>`** — rough rectangle track + hachure-filled bar.
+- `value` (number, default `0`, clamped 0-100)
+- `roughness`, `color` (track stroke; bar fill uses `--rough-fill-color`,
+  default `rgba(0,0,0,.45)`)
+- `seed` (default: fixed hash, NOT derived from `value` — keeps the
+  track's jitter stable while the bar grows)
+- Sets `role="progressbar"` / `aria-value*` automatically.
+
+### Form controls (real stateful controls; slotted content = label)
+
+**`<rough-checkbox>`**
+- `checked` (boolean) — mirrors `.checked`.
+- `disabled` (boolean) — mirrors `.disabled`.
+- `roughness`, `seed` (default: hash of text, or `"checkbox"` if empty), `color`
+- Fires bubbling `change`; toggles on click/Space; `role="checkbox"`.
+
+**`<rough-radio>`**
+- `checked` (boolean) — mirrors `.checked`; selecting one deselects
+  other `<rough-radio>` siblings in the same root sharing `name`.
+- `disabled` (boolean) — mirrors `.disabled`.
+- `name` (string, default `""`) — groups radios within the same root.
+- `roughness`, `seed` (default: hash of text, or `"radio"` if empty), `color`
+- Fires bubbling `change`; selects on click/Space/Enter; `role="radio"`.
+
+**`<rough-switch>`**
+- `checked` (boolean) — mirrors `.checked`; knob position transitions
+  via CSS, rough shape only redrawn when roughness/seed actually change.
+- `disabled` (boolean) — mirrors `.disabled`.
+- `roughness`, `seed` (default: hash of text, or `"switch"` if empty), `color`
+- Fires bubbling `change`; toggles on click/Space; `role="switch"`.
+
+### Overlays (wrap a trigger/target; slotted content = trigger)
+
+**`<rough-tooltip>`** — hand-drawn speech-bubble shown on hover/focus.
+- `text` (string, default `""`) — bubble content.
+- `placement` (`"top" | "bottom" | "left" | "right"`, default `"top"`) —
+  preferred side; flips to the opposite side if there isn't enough
+  viewport room; tail stays pointed at the trigger even if shifted.
+- `roughness`, `seed` (default: hash of `text`, or `"tooltip"` if empty), `color`
+
+**`<rough-callout>`** — always-visible hand-drawn note beside a target,
+linked by a connector. Unlike `<rough-tooltip>`, doesn't wait for hover/focus.
+- `text` (string, default `""`) — note content.
+- `placement` (`"top" | "bottom" | "left" | "right" | "top-left" |
+  "top-right" | "bottom-left" | "bottom-right"`, default `"top"`) —
+  flips to the opposite side/corner if there isn't enough viewport room.
+- `type` (`"line" | "arrow" | "arrow-reverse"`, default `"line"`) —
+  connector style: plain line, arrow pointing at the target, or arrow
+  pointing back at the note.
+- `roughness`, `seed` (default: hash of `text`, or `"callout"` if empty), `color`
+
+## Gotchas
+
+- Each element renders its own markup (border/underline/etc. paths) into
+  a closed-off shadow DOM, but slotted children stay in the light DOM —
+  external CSS still styles slotted content normally.
+- `<rough-arrow>` and `<rough-progress>` take no slotted content.
+- Changing any observed attribute triggers a full redraw; attributes not
+  in the element's list above are ignored (not observed).

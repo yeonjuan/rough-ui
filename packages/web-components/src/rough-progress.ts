@@ -50,6 +50,15 @@ const TEMPLATE = `
  * (0-100).
  */
 export class RoughProgress extends HTMLElement {
+  /**
+   * - `value` (number, default `0`) — fill percentage, clamped to 0-100.
+   * - `roughness` (number, default `1.5`) — sketchiness of track and bar.
+   * - `seed` (number, default: fixed hash, not derived from `value`) —
+   *   keeps the track's jitter stable while the bar grows.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property (the track's stroke;
+   *   the bar's fill uses `--rough-fill-color` instead).
+   */
   static readonly observedAttributes = ["value", "roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;

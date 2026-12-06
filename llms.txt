@@ -1,0 +1,46 @@
+# rough-ui
+
+Hand-drawn, sketchy UI components for the web, built on rough.js. Every
+component is drawn at runtime with rough.js's hand-drawn rendering — the
+"sketchy" look is real vector art, not a static illustration. Shapes
+redraw on resize and stay deterministic across re-renders via a seed
+derived from their own content (or an explicit `seed` prop/attribute).
+
+This is a monorepo of 3 published packages; each ships its own
+`llms.txt` with its full API reference (it travels with the package
+into `node_modules`, so read the installed package's copy directly
+rather than this file once you've picked one):
+
+- `@rough-ui/web-components` — framework-agnostic custom elements
+  (`<rough-box>`, `<rough-circle>`, ...). No dependencies beyond
+  `@rough-ui/core`. See `packages/web-components/llms.txt`.
+- `@rough-ui/react` — React wrappers (`RoughBox`, `RoughCircle`, ...)
+  around the custom elements. See `packages/react/llms.txt`.
+- `@rough-ui/core` — framework-agnostic rendering core; only needed
+  directly for custom integrations with other frameworks. See
+  `packages/core/llms.txt`.
+
+## Getting started
+
+Web Components:
+```sh
+npm install @rough-ui/web-components
+```
+```ts
+import "@rough-ui/web-components";
+```
+```html
+<rough-box>Hello</rough-box>
+```
+
+React:
+```sh
+npm install @rough-ui/react
+```
+```tsx
+import { RoughBox } from "@rough-ui/react";
+<RoughBox>Hello</RoughBox>
+```
+
+Source of truth for attributes/props: `packages/web-components/src/rough-*.ts`
+(JSDoc above each `observedAttributes`) and `packages/react/src/Rough*.tsx`.

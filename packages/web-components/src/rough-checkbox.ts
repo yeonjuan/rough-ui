@@ -53,6 +53,17 @@ const TEMPLATE = `
  * with a click or Space, listen for `change`, read/set `.checked`.
  */
 export class RoughCheckbox extends HTMLElement {
+  /**
+   * - `checked` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.checked` property; toggling either updates the other.
+   * - `disabled` (boolean attribute, default absent/`false`) — mirrored by
+   *   the `.disabled` property; blocks click/keyboard toggling.
+   * - `roughness` (number, default `1.5`) — sketchiness of the box/check.
+   * - `seed` (number, default: hash of the element's text, or `"checkbox"`
+   *   if empty) — fixes the jitter so re-renders stay identical.
+   * - `color` (string, default `currentColor`) — shorthand for the
+   *   `--rough-stroke-color` CSS custom property.
+   */
   static readonly observedAttributes = [
     "checked",
     "disabled",
