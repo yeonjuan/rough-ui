@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -18,9 +19,6 @@ const TEMPLATE = `
     :host {
       position: relative;
       display: inline-block;
-      --rough-stroke-width: 1.5px;
-      --rough-stroke-color: currentColor;
-      --rough-tooltip-bg: #fff;
     }
     .bubble {
       position: absolute;
@@ -28,7 +26,7 @@ const TEMPLATE = `
       max-width: 220px;
       box-sizing: border-box;
       padding: 7px 10px;
-      background: var(--rough-tooltip-bg);
+      background: var(--rough-tooltip-bg, #fff);
       color: inherit;
       font-size: 13px;
       line-height: 1.4;
@@ -51,8 +49,8 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 1.5px);
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -77,6 +75,7 @@ export class RoughTooltip extends HTMLElement {
     "placement",
     "roughness",
     "seed",
+    "color",
   ];
 
   private readonly bubble: HTMLDivElement;
@@ -104,10 +103,12 @@ export class RoughTooltip extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.textEl.textContent = this.getAttribute("text") ?? "";
   }
 
   attributeChangedCallback(name: string): void {
+    if (name === "color") syncColorAttribute(this);
     if (name === "text")
       this.textEl.textContent = this.getAttribute("text") ?? "";
     if (this.open) this.updatePosition();

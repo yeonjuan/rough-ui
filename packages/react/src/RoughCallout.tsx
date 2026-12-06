@@ -30,11 +30,12 @@ export interface RoughCalloutProps extends RoughShapeProps {
  */
 export const RoughCallout = createRoughComponent<RoughCalloutProps>(
   "rough-callout",
-  ({ text, placement, type, roughness, seed }) => ({
+  ({ text, placement, type, roughness, seed, color }) => ({
     text,
     placement,
     type,
     roughness,
     seed,
+    color,
   }),
 );

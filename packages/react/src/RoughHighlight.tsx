@@ -9,8 +9,9 @@ export type RoughHighlightProps = RoughShapeProps;
 /** React wrapper around `<rough-highlight>`. */
 export const RoughHighlight = createRoughComponent<RoughHighlightProps>(
   "rough-highlight",
-  ({ roughness, seed }) => ({
+  ({ roughness, seed, color }) => ({
     roughness,
     seed,
+    color,
   }),
 );

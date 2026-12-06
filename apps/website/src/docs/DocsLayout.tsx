@@ -2,6 +2,7 @@ import type { MouseEvent, ReactNode } from "react";
 
 const SECTIONS = [
   { id: "getting-started", label: "Getting Started" },
+  { id: "theming", label: "Theming" },
   { id: "rough-strikethrough", label: "Strikethrough" },
   { id: "rough-crossed-out", label: "Crossed Out" },
   { id: "rough-underline", label: "Underline" },

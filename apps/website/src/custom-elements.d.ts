@@ -1,14 +1,24 @@
-import type { DetailedHTMLProps, HTMLAttributes } from "react";
+import type { CSSProperties, DetailedHTMLProps, HTMLAttributes } from "react";
+
+// React's CSSProperties has no index signature for custom properties
+// (`--foo`) — removed upstream so `style` stays strictly typed. Rough UI
+// elements are themed entirely through `--rough-*` custom properties, so
+// widen just enough to set them without a cast in these docs.
+type RoughCSSProperties = CSSProperties & {
+  [customProperty: `--${string}`]: string | number | undefined;
+};
 
 type RoughLineAttrs = {
   roughness?: string | number;
   passes?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
 type RoughShapeAttrs = {
   roughness?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
 type RoughArrowAttrs = {
@@ -16,12 +26,14 @@ type RoughArrowAttrs = {
   passes?: string | number;
   seed?: string | number;
   direction?: "right" | "left" | "up" | "down";
+  color?: string;
 };
 
 type RoughProgressAttrs = {
   value?: string | number;
   roughness?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
 type RoughCheckboxAttrs = {
@@ -29,6 +41,7 @@ type RoughCheckboxAttrs = {
   disabled?: boolean | string;
   roughness?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
 type RoughRadioAttrs = RoughCheckboxAttrs & {
@@ -40,6 +53,7 @@ type RoughTooltipAttrs = {
   placement?: "top" | "bottom" | "left" | "right";
   roughness?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
 type RoughCalloutAttrs = {
@@ -56,13 +70,13 @@ type RoughCalloutAttrs = {
   type?: "line" | "arrow" | "arrow-reverse";
   roughness?: string | number;
   seed?: string | number;
+  color?: string;
 };
 
-type RoughElement<T> = DetailedHTMLProps<
-  HTMLAttributes<HTMLElement>,
-  HTMLElement
-> &
-  T;
+type RoughElement<T> = Omit<
+  DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>,
+  "style"
+> & { style?: RoughCSSProperties } & T;
 
 declare global {
   namespace JSX {

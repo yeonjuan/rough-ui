@@ -12,5 +12,5 @@ export interface RoughProgressProps extends Omit<RoughShapeProps, "children"> {
 /** React wrapper around `<rough-progress>`. Size it with `className`/`style`, not children — it has none. */
 export const RoughProgress = createRoughComponent<RoughProgressProps>(
   "rough-progress",
-  ({ value, roughness, seed }) => ({ value, roughness, seed }),
+  ({ value, roughness, seed, color }) => ({ value, roughness, seed, color }),
 );

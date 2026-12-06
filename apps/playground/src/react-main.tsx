@@ -206,7 +206,8 @@ function App() {
         <p className="note">
           Overriding <code>--rough-stroke-color</code>/
           <code>--rough-tooltip-bg</code>/<code>--rough-callout-bg</code> on a
-          dark container.
+          dark container (an ancestor, not the component itself — these are
+          inherited CSS custom properties).
         </p>
         <div className="demo theme-box">
           <RoughBox>Themed box</RoughBox>
@@ -214,6 +215,18 @@ function App() {
           <RoughTooltip text="Themed tooltip" placement="top">
             <button>Hover me</button>
           </RoughTooltip>
+        </div>
+        <p className="note">
+          Per-instance, via <code>style</code> directly on the component (no
+          cast needed — <code>RoughBox</code>'s <code>style</code> prop
+          already accepts <code>--*</code> keys):
+        </p>
+        <div className="demo">
+          <RoughBox style={{ "--rough-stroke-color": "#e63946" }}>
+            Red via style prop
+          </RoughBox>
+          <RoughBox color="#2a9d8f">Teal via color prop</RoughBox>
+          <RoughCheckbox color="#9c27b0">Purple checkbox</RoughCheckbox>
         </div>
       </section>
 

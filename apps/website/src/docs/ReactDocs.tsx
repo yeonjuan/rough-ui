@@ -80,6 +80,62 @@ export function ReactDocs() {
         <CodeBlock code={'import { RoughBox } from "@rough-ui/react";'} />
       </DocSection>
 
+      <DocSection id="theming" title="Theming">
+        <p>
+          Every color is a CSS custom property — <code>--rough-stroke-color</code>{" "}
+          on most components, plus <code>--rough-fill-color</code> on{" "}
+          <code>RoughProgress</code>, <code>--rough-tooltip-bg</code> on{" "}
+          <code>RoughTooltip</code>, and <code>--rough-callout-bg</code> on{" "}
+          <code>RoughCallout</code>. Stroke widths work the same way (
+          <code>--rough-stroke-width</code>, <code>--rough-fill-width</code>).
+          Defaults are set per component, so check each one's section below
+          for its exact default — stroke color defaults to{" "}
+          <code>currentColor</code> everywhere except{" "}
+          <code>RoughHighlight</code>.
+        </p>
+        <p>
+          For the common case of just setting the one stroke color, every
+          component also has a <code>color</code> prop — shorthand for{" "}
+          <code>--rough-stroke-color</code>, nothing more:
+        </p>
+        <CodeBlock code={'<RoughBox color="#2a9d8f">Teal</RoughBox>'} />
+        <p>
+          Past that, these are ordinary inherited CSS custom properties, not
+          a JS theme API — set them with regular CSS on an ancestor to theme
+          a whole subtree (and reach the colors <code>color</code> doesn't
+          cover):
+        </p>
+        <CodeBlock
+          code={`.dark-panel {
+  color: #eee;
+  --rough-stroke-color: #ffd166;
+  --rough-tooltip-bg: #2b2b45;
+}`}
+        />
+        <p>
+          Or per-instance, via the <code>style</code> prop — no cast needed,
+          every component's <code>style</code> already accepts{" "}
+          <code>--*</code> keys directly:
+        </p>
+        <CodeBlock
+          code={'<RoughBox style={{ "--rough-stroke-color": "#e63946" }}>Red</RoughBox>'}
+        />
+        <p>
+          And since the default is <code>currentColor</code>, just setting
+          the regular <code>color</code> CSS property (inherited, no custom
+          property needed) works too:
+        </p>
+        <Preview>
+          <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
+            <RoughBox style={{ color: "#2a9d8f" }}>color: teal</RoughBox>
+            <RoughBox style={{ "--rough-stroke-color": "#e63946" }}>
+              --rough-stroke-color: red
+            </RoughBox>
+            <RoughBox color="#9c27b0">color prop: purple</RoughBox>
+          </div>
+        </Preview>
+      </DocSection>
+
       <DocSection id="rough-strikethrough" title="RoughStrikethrough">
         <p>Draws a hand-drawn strikethrough line through its children.</p>
         <CodeBlock

@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const INSET = 2;
@@ -10,10 +11,6 @@ const TEMPLATE = `
       position: relative;
       width: 200px;
       height: 20px;
-      --rough-stroke-width: 1.5px;
-      --rough-fill-width: 3px;
-      --rough-stroke-color: currentColor;
-      --rough-fill-color: rgba(0, 0, 0, 0.45);
       opacity: 0;
     }
     :host(.rough-rendered) {
@@ -32,12 +29,12 @@ const TEMPLATE = `
       stroke-linecap: round;
     }
     path.track {
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 1.5px);
     }
     path.bar {
-      stroke: var(--rough-fill-color);
-      stroke-width: var(--rough-fill-width);
+      stroke: var(--rough-fill-color, rgba(0, 0, 0, 0.45));
+      stroke-width: var(--rough-fill-width, 3px);
     }
   </style>
   <svg aria-hidden="true">
@@ -53,7 +50,7 @@ const TEMPLATE = `
  * (0-100).
  */
 export class RoughProgress extends HTMLElement {
-  static readonly observedAttributes = ["value", "roughness", "seed"];
+  static readonly observedAttributes = ["value", "roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;
   private readonly trackGroup: SVGGElement;
@@ -73,6 +70,7 @@ export class RoughProgress extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.setAttribute("role", "progressbar");
     this.setAttribute("aria-valuemin", "0");
     this.setAttribute("aria-valuemax", "100");
@@ -85,6 +83,7 @@ export class RoughProgress extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render(true);
   }
 

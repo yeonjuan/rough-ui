@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const TRACK_WIDTH = 36;
@@ -17,8 +18,6 @@ const TEMPLATE = `
       gap: 8px;
       cursor: pointer;
       user-select: none;
-      --rough-stroke-width: 1.8px;
-      --rough-stroke-color: currentColor;
     }
     :host([disabled]) {
       cursor: not-allowed;
@@ -57,12 +56,12 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 1.8px);
       stroke-linecap: round;
     }
     path.knob-fill {
-      stroke-width: calc(var(--rough-stroke-width) * 1.6);
+      stroke-width: calc(var(--rough-stroke-width, 1.8px) * 1.6);
     }
   </style>
   <span class="track-wrap">
@@ -92,6 +91,7 @@ export class RoughSwitch extends HTMLElement {
     "disabled",
     "roughness",
     "seed",
+    "color",
   ];
 
   private readonly trackGroup: SVGGElement;
@@ -112,6 +112,7 @@ export class RoughSwitch extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     if (!this.hasAttribute("role")) this.setAttribute("role", "switch");
     this.render();
   }
@@ -135,6 +136,7 @@ export class RoughSwitch extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render();
   }
 

@@ -81,6 +81,63 @@ export function WebComponentsDocs() {
         </p>
       </DocSection>
 
+      <DocSection id="theming" title="Theming">
+        <p>
+          Every color is a CSS custom property — <code>--rough-stroke-color</code>{" "}
+          on most elements, plus <code>--rough-fill-color</code> on{" "}
+          <code>&lt;rough-progress&gt;</code>, <code>--rough-tooltip-bg</code> on{" "}
+          <code>&lt;rough-tooltip&gt;</code>, and <code>--rough-callout-bg</code> on{" "}
+          <code>&lt;rough-callout&gt;</code>. Stroke widths work the same way (
+          <code>--rough-stroke-width</code>, <code>--rough-fill-width</code>).
+          Defaults are set per element, so check each component's section
+          below for its exact default — stroke color defaults to{" "}
+          <code>currentColor</code> everywhere except{" "}
+          <code>&lt;rough-highlight&gt;</code>.
+        </p>
+        <p>
+          For the common case of just setting the one stroke color, every
+          element also has a <code>color</code> attribute — shorthand for{" "}
+          <code>--rough-stroke-color</code>, nothing more:
+        </p>
+        <CodeBlock
+          code={'<rough-box color="#2a9d8f">Teal</rough-box>'}
+        />
+        <p>
+          Past that, these are ordinary inherited custom properties (not
+          baked in via JS), so regular CSS works too. On an ancestor, to
+          theme a whole subtree (and reach the colors <code>color</code>{" "}
+          doesn't cover):
+        </p>
+        <CodeBlock
+          code={`.dark-panel {
+  color: #eee;
+  --rough-stroke-color: #ffd166;
+  --rough-tooltip-bg: #2b2b45;
+}`}
+        />
+        <p>
+          Or directly on one element, via its <code>style</code> attribute, to
+          override just that instance:
+        </p>
+        <CodeBlock
+          code={'<rough-box style="--rough-stroke-color: #e63946">Red</rough-box>'}
+        />
+        <p>
+          And since the default is <code>currentColor</code>, just setting the
+          regular <code>color</code> CSS property (inherited, no custom
+          property needed) works too:
+        </p>
+        <Preview>
+          <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
+            <rough-box style={{ color: "#2a9d8f" }}>color: teal</rough-box>
+            <rough-box style={{ "--rough-stroke-color": "#e63946" }}>
+              --rough-stroke-color: red
+            </rough-box>
+            <rough-box color="#9c27b0">color attr: purple</rough-box>
+          </div>
+        </Preview>
+      </DocSection>
+
       <DocSection id="rough-strikethrough" title="<rough-strikethrough>">
         <p>
           Draws a hand-drawn strikethrough line through its slotted content.

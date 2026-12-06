@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const INSET = 2;
@@ -9,8 +10,6 @@ const TEMPLATE = `
       position: relative;
       display: inline-block;
       padding: 1px 4px;
-      --rough-stroke-width: 9px;
-      --rough-stroke-color: rgba(255, 212, 0, 0.55);
       opacity: 0;
     }
     :host(.rough-rendered) {
@@ -26,8 +25,8 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, rgba(255, 212, 0, 0.55));
+      stroke-width: var(--rough-stroke-width, 9px);
       stroke-linecap: round;
     }
   </style>
@@ -43,7 +42,7 @@ const TEMPLATE = `
  * re-renders unless `seed` is set.
  */
 export class RoughHighlight extends HTMLElement {
-  static readonly observedAttributes = ["roughness", "seed"];
+  static readonly observedAttributes = ["roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;
   private readonly group: SVGGElement;
@@ -61,6 +60,7 @@ export class RoughHighlight extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.resizeObserver.observe(this);
     this.render(true);
   }
@@ -70,6 +70,7 @@ export class RoughHighlight extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render(true);
   }
 

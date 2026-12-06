@@ -9,5 +9,5 @@ export type RoughUnderlineProps = RoughLineProps;
 /** React wrapper around `<rough-underline>`. */
 export const RoughUnderline = createRoughComponent<RoughUnderlineProps>(
   "rough-underline",
-  ({ roughness, passes, seed }) => ({ roughness, passes, seed }),
+  ({ roughness, passes, seed, color }) => ({ roughness, passes, seed, color }),
 );

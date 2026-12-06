@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const INSET = 4;
@@ -9,8 +10,6 @@ const TEMPLATE = `
       position: relative;
       display: inline-block;
       padding: 12px 16px;
-      --rough-stroke-width: 1.5px;
-      --rough-stroke-color: currentColor;
       opacity: 0;
     }
     :host(.rough-rendered) {
@@ -26,8 +25,8 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 1.5px);
       stroke-linecap: round;
     }
   </style>
@@ -42,7 +41,7 @@ const TEMPLATE = `
  * is set.
  */
 export class RoughBox extends HTMLElement {
-  static readonly observedAttributes = ["roughness", "seed"];
+  static readonly observedAttributes = ["roughness", "seed", "color"];
 
   private readonly svg: SVGSVGElement;
   private readonly group: SVGGElement;
@@ -60,6 +59,7 @@ export class RoughBox extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.resizeObserver.observe(this);
     this.render(true);
   }
@@ -69,6 +69,7 @@ export class RoughBox extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render(true);
   }
 

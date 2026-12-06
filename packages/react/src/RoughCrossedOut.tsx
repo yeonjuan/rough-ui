@@ -9,5 +9,5 @@ export type RoughCrossedOutProps = RoughLineProps;
 /** React wrapper around `<rough-crossed-out>`. */
 export const RoughCrossedOut = createRoughComponent<RoughCrossedOutProps>(
   "rough-crossed-out",
-  ({ roughness, passes, seed }) => ({ roughness, passes, seed }),
+  ({ roughness, passes, seed, color }) => ({ roughness, passes, seed, color }),
 );

@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { ROUGH_UI_VERSION } from "@rough-ui/core";
 
+export type {
+  RoughShapeProps,
+  RoughLineProps,
+  RoughCSSProperties,
+} from "./create-rough-component.js";
+
 export interface RoughUIProviderProps {
   children?: ReactNode;
 }

@@ -1,4 +1,5 @@
 import { createRoughGenerator, hashString } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const BOX_SIZE = 20;
@@ -12,8 +13,6 @@ const TEMPLATE = `
       gap: 8px;
       cursor: pointer;
       user-select: none;
-      --rough-stroke-width: 1.8px;
-      --rough-stroke-color: currentColor;
     }
     :host([disabled]) {
       cursor: not-allowed;
@@ -34,8 +33,8 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 1.8px);
       stroke-linecap: round;
     }
   </style>
@@ -59,6 +58,7 @@ export class RoughCheckbox extends HTMLElement {
     "disabled",
     "roughness",
     "seed",
+    "color",
   ];
 
   private readonly boxGroup: SVGGElement;
@@ -75,6 +75,7 @@ export class RoughCheckbox extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     if (!this.hasAttribute("role")) this.setAttribute("role", "checkbox");
     this.render();
   }
@@ -98,6 +99,7 @@ export class RoughCheckbox extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render();
   }
 

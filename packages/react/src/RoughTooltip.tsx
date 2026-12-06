@@ -16,10 +16,11 @@ export interface RoughTooltipProps extends RoughShapeProps {
 /** React wrapper around `<rough-tooltip>`. Wraps a trigger (its children) and shows the bubble on hover/focus. */
 export const RoughTooltip = createRoughComponent<RoughTooltipProps>(
   "rough-tooltip",
-  ({ text, placement, roughness, seed }) => ({
+  ({ text, placement, roughness, seed, color }) => ({
     text,
     placement,
     roughness,
     seed,
+    color,
   }),
 );

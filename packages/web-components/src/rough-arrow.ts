@@ -3,6 +3,7 @@ import {
   hashString,
   type ArrowDirection,
 } from "@rough-ui/core";
+import { syncColorAttribute } from "./color-attribute.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DIRECTIONS: ArrowDirection[] = ["right", "left", "up", "down"];
@@ -14,8 +15,6 @@ const TEMPLATE = `
       position: relative;
       width: 64px;
       height: 32px;
-      --rough-stroke-width: 2px;
-      --rough-stroke-color: currentColor;
       opacity: 0;
     }
     :host(.rough-rendered) {
@@ -31,8 +30,8 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
-      stroke-width: var(--rough-stroke-width);
+      stroke: var(--rough-stroke-color, currentColor);
+      stroke-width: var(--rough-stroke-width, 2px);
       stroke-linecap: round;
     }
   </style>
@@ -50,6 +49,7 @@ export class RoughArrow extends HTMLElement {
     "roughness",
     "passes",
     "seed",
+    "color",
   ];
 
   private readonly svg: SVGSVGElement;
@@ -68,6 +68,7 @@ export class RoughArrow extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.resizeObserver.observe(this);
     this.render(true);
   }
@@ -77,6 +78,7 @@ export class RoughArrow extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.render(true);
   }
 
@@ -112,7 +114,7 @@ export class RoughArrow extends HTMLElement {
       ...paths.map(({ d, widthScale, opacity }) => {
         const path = document.createElementNS(SVG_NS, "path");
         path.setAttribute("d", d);
-        path.style.strokeWidth = `calc(var(--rough-stroke-width) * ${widthScale})`;
+        path.style.strokeWidth = `calc(var(--rough-stroke-width, 2px) * ${widthScale})`;
         path.style.opacity = String(opacity);
         return path;
       }),

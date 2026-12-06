@@ -60,24 +60,40 @@ export const nameProp: PropDef = {
     "Radios sharing a name (within the same root) form a group — only one can be checked.",
 };
 
-export const lineProps: PropDef[] = [roughnessProp, passesProp, seedProp];
-export const shapeProps: PropDef[] = [roughnessProp, seedProp];
+export const colorProp: PropDef = {
+  name: "color",
+  type: "string",
+  defaultValue: '"currentColor"',
+  description:
+    "Shorthand for the --rough-stroke-color CSS custom property. See Theming above for other ways to set it.",
+};
+
+export const lineProps: PropDef[] = [
+  roughnessProp,
+  passesProp,
+  seedProp,
+  colorProp,
+];
+export const shapeProps: PropDef[] = [roughnessProp, seedProp, colorProp];
 export const arrowProps: PropDef[] = [
   directionProp,
   roughnessProp,
   passesProp,
   seedProp,
+  colorProp,
 ];
 export const progressProps: PropDef[] = [
   valueProp,
   roughnessProp,
   { ...seedProp, defaultValue: "fixed (track stays put as value changes)" },
+  colorProp,
 ];
 export const checkboxProps: PropDef[] = [
   checkedProp,
   disabledProp,
   roughnessProp,
   seedProp,
+  colorProp,
 ];
 export const radioProps: PropDef[] = [
   nameProp,
@@ -85,6 +101,7 @@ export const radioProps: PropDef[] = [
   disabledProp,
   roughnessProp,
   seedProp,
+  colorProp,
 ];
 
 export const tooltipTextProp: PropDef = {
@@ -107,6 +124,7 @@ export const tooltipProps: PropDef[] = [
   tooltipPlacementProp,
   roughnessProp,
   { ...seedProp, defaultValue: "derived from text" },
+  colorProp,
 ];
 
 export const calloutTypeProp: PropDef = {
@@ -131,4 +149,5 @@ export const calloutProps: PropDef[] = [
   calloutPlacementProp,
   roughnessProp,
   { ...seedProp, defaultValue: "derived from text" },
+  colorProp,
 ];

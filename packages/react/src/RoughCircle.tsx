@@ -9,8 +9,9 @@ export type RoughCircleProps = RoughShapeProps;
 /** React wrapper around `<rough-circle>`. */
 export const RoughCircle = createRoughComponent<RoughCircleProps>(
   "rough-circle",
-  ({ roughness, seed }) => ({
+  ({ roughness, seed, color }) => ({
     roughness,
     seed,
+    color,
   }),
 );

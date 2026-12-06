@@ -14,10 +14,11 @@ export interface RoughArrowProps extends Omit<RoughLineProps, "children"> {
 /** React wrapper around `<rough-arrow>`. Size it with `className`/`style`, not children — it has none. */
 export const RoughArrow = createRoughComponent<RoughArrowProps>(
   "rough-arrow",
-  ({ roughness, passes, direction, seed }) => ({
+  ({ roughness, passes, direction, seed, color }) => ({
     roughness,
     passes,
     direction,
     seed,
+    color,
   }),
 );

@@ -18,6 +18,11 @@ export interface RoughRadioProps {
   roughness?: number;
   /** Fixes the jitter so the same input always draws the same shape. */
   seed?: number;
+  /**
+   * Shorthand for the `--rough-stroke-color` CSS custom property. Defaults
+   * to `currentColor`.
+   */
+  color?: string;
   onChange?: (checked: boolean) => void;
   className?: string;
   style?: CSSProperties;
@@ -31,6 +36,7 @@ export function RoughRadio({
   disabled,
   roughness,
   seed,
+  color,
   onChange,
   className,
   style,
@@ -53,6 +59,8 @@ export function RoughRadio({
     else el.setAttribute("roughness", String(roughness));
     if (seed === undefined) el.removeAttribute("seed");
     else el.setAttribute("seed", String(seed));
+    if (color === undefined) el.removeAttribute("color");
+    else el.setAttribute("color", color);
   });
 
   useEffect(() => {

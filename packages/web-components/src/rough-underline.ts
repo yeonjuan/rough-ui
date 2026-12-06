@@ -1,5 +1,6 @@
 import { createUnderlinePaths, hashString } from "@rough-ui/core";
 import { getLineRects } from "./text-lines.js";
+import { syncColorAttribute } from "./color-attribute.js";
 import {
   attachTextDecorationOverlay,
   type TextDecorationOverlay,
@@ -12,8 +13,6 @@ const TEMPLATE = `
     :host {
       display: inline;
       padding-bottom: 8px;
-      --rough-stroke-width: 3px;
-      --rough-stroke-color: currentColor;
       opacity: 0;
     }
     :host(.rough-rendered) {
@@ -28,7 +27,7 @@ const TEMPLATE = `
     }
     path {
       fill: none;
-      stroke: var(--rough-stroke-color);
+      stroke: var(--rough-stroke-color, currentColor);
       stroke-linecap: round;
     }
     g {
@@ -55,7 +54,12 @@ const TEMPLATE = `
  * unless `seed` is set.
  */
 export class RoughUnderline extends HTMLElement {
-  static readonly observedAttributes = ["roughness", "passes", "seed"];
+  static readonly observedAttributes = [
+    "roughness",
+    "passes",
+    "seed",
+    "color",
+  ];
 
   private readonly svg: SVGSVGElement;
   private readonly group: SVGGElement;
@@ -74,6 +78,7 @@ export class RoughUnderline extends HTMLElement {
   }
 
   connectedCallback(): void {
+    syncColorAttribute(this);
     this.overlay = attachTextDecorationOverlay(
       this,
       this.svg,
@@ -89,6 +94,7 @@ export class RoughUnderline extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
+    syncColorAttribute(this);
     this.overlay?.requestUpdate(true);
   }
 
@@ -114,7 +120,7 @@ export class RoughUnderline extends HTMLElement {
       ...paths.map(({ d, widthScale, opacity }) => {
         const path = document.createElementNS(SVG_NS, "path");
         path.setAttribute("d", d);
-        path.style.strokeWidth = `calc(var(--rough-stroke-width) * ${widthScale})`;
+        path.style.strokeWidth = `calc(var(--rough-stroke-width, 3px) * ${widthScale})`;
         path.style.opacity = String(opacity);
         return path;
       }),
